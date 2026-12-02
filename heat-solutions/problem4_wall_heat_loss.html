@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Wall Heat Loss</title>
+<style>
+@page { size: A4; margin: 14mm 15mm 15mm; }
+* { box-sizing: border-box; }
+html, body { margin:0; background:#ffffff; color:#1d2430; font-family: Inter, 'DejaVu Sans', sans-serif; font-size:10.2pt; line-height:1.45; }
+.newpage { break-before: page; }
+.eyebrow { font-size:8.5pt; font-weight:700; letter-spacing:.14em; color:#b5351c; text-transform:uppercase; }
+h1 { font-size:21pt; margin:4px 0 0; letter-spacing:-.01em; line-height:1.2; }
+h2 { font-size:15.5pt; margin:3px 0 0; letter-spacing:-.01em; line-height:1.25; }
+h3 { font-size:11.5pt; margin:10px 0 5px; }
+.rule { border-bottom:2px solid #1d2430; padding-bottom:7px; margin-bottom:11px; display:flex; justify-content:space-between; align-items:flex-end; gap:12px; }
+.rule .meta { color:#5b6573; font-size:9pt; text-align:right; white-space:nowrap; }
+p { margin:0 0 8px; }
+.lead { color:#384150; }
+.formula { background:#f4f1eb; border-radius:8px; padding:9px 14px; margin:0 0 12px; display:flex; flex-wrap:wrap; column-gap:30px; row-gap:4px; align-items:baseline; }
+.formula .f { font-family:'DejaVu Serif', serif; font-size:12.5pt; font-weight:700; white-space:nowrap; }
+.formula .n { font-size:9pt; color:#5b6573; }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:11px; }
+.box { border:1px solid #d9d4c7; border-radius:8px; padding:9px 12px; break-inside:avoid; }
+.box h4 { margin:0 0 5px; font-size:8.3pt; letter-spacing:.1em; text-transform:uppercase; color:#5b6573; }
+.box ul { margin:0; padding-left:16px; font-size:9.6pt; }
+.box li { margin:1px 0; }
+.idea { border-left:4px solid #b5351c; background:#fdf6f3; border-radius:0 8px 8px 0; padding:9px 13px; margin:0 0 12px; break-inside:avoid; }
+.idea b.h { display:block; font-size:8.3pt; letter-spacing:.1em; text-transform:uppercase; color:#b5351c; margin-bottom:3px; }
+.fig { border:1px solid #d9d4c7; border-radius:8px; padding:7px 9px 4px; margin-bottom:12px; break-inside:avoid; }
+.fig .cap { font-size:8.5pt; color:#5b6573; margin:0 2px 4px; }
+.fig .read { font-size:9.2pt; color:#384150; margin:4px 4px 4px; border-top:1px solid #eee9df; padding-top:6px; }
+.step { display:grid; grid-template-columns: 24px 1fr; gap:9px; margin:0 0 11px; break-inside:avoid; }
+.num { width:22px; height:22px; border-radius:50%; background:#1d2430; color:#fff; font-size:9.5pt; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.step .t { font-weight:700; font-size:10.6pt; margin-bottom:2px; }
+.step .why { color:#384150; margin-bottom:5px; }
+.eq { font-family:'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size:9.6pt; line-height:1.7; background:#fafaf7; border:1px solid #eee9df; border-radius:6px; padding:5px 10px; }
+table.calc { width:100%; border-collapse:collapse; font-size:9.2pt; margin:2px 0 2px; }
+table.calc th { text-align:left; font-size:7.8pt; letter-spacing:.06em; text-transform:uppercase; color:#5b6573; border-bottom:1.5px solid #1d2430; padding:4px 6px; }
+table.calc td { padding:3.5px 6px; border-bottom:1px solid #ebe7de; font-variant-numeric: tabular-nums; }
+table.calc td:nth-child(n+3), table.calc th:nth-child(n+3) { text-align:right; }
+table.calc tfoot td { border-top:1.5px solid #1d2430; border-bottom:none; font-weight:600; }
+.answer { margin:4px 0 10px; background:#e5f2ec; border-radius:8px; padding:11px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; break-inside:avoid; }
+.answer .lbl { font-size:8.5pt; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#1e6b4f; }
+.answer .val { font-size:21pt; font-weight:800; color:#1e6b4f; letter-spacing:-.01em; white-space:nowrap; }
+.answer .sub { font-size:9.4pt; color:#2f5546; max-width:115mm; }
+.takeaway { border-top:2px solid #1d2430; padding-top:8px; display:grid; grid-template-columns: 30mm 1fr; gap:14px; align-items:center; break-inside:avoid; }
+.takeaway .big { font-size:24pt; font-weight:800; color:#1e6b4f; line-height:1; }
+.takeaway .big small { display:block; font-size:8.5pt; color:#5b6573; font-weight:600; margin-top:4px; letter-spacing:.04em; }
+.bar { display:grid; grid-template-columns: 34mm 1fr; align-items:center; gap:8px; font-size:9pt; margin:3px 0; }
+.bar .track { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.bar .fill { height:11px; border-radius:3px; }
+.summary { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin:0 0 14px; }
+.tile { border:1px solid #d9d4c7; border-radius:8px; padding:8px 10px; }
+.tile .k { font-size:7.6pt; color:#5b6573; letter-spacing:.06em; text-transform:uppercase; font-weight:700; min-height:2.4em; }
+.concepts .box { padding:7px 11px; }
+.tile .v { font-size:14.5pt; font-weight:800; color:#1e6b4f; margin-top:2px; }
+.tile .d { font-size:8.2pt; color:#5b6573; }
+.concepts { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+.concepts .box p { font-size:9.2pt; margin:0; color:#384150; }
+.concepts .box .f { font-family:'DejaVu Serif', serif; font-weight:700; font-size:11pt; margin:2px 0 4px; color:#1d2430; }
+table.sym { width:100%; border-collapse:collapse; font-size:9.2pt; }
+table.sym td { padding:2px 6px; border-bottom:1px solid #ebe7de; }
+table.sym td:first-child { font-family:'DejaVu Serif', serif; font-weight:700; width:16mm; }
+table.sym td:last-child { color:#5b6573; text-align:right; white-space:nowrap; }
+.frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.15; margin:0 2px; font-size:.95em; }
+.frac > span { padding:0 3px; white-space:nowrap; }
+.frac > span:first-child { border-bottom:1.2px solid currentColor; padding-bottom:1px; }
+.frac > span:last-child { padding-top:1px; }
+.eq { line-height:1.5 !important; padding:6px 10px !important; }
+</style></head><body>
+<div class="eyebrow">Problem 4 · Wall with Windows</div>
+<div class="rule"><h2>Heat loss through a 7 m × 2 m wall section</h2><div class="meta">T<sub>in</sub> = 22 °C · T<sub>out</sub> = −6 °C · ΔT = 28 K</div></div>
+<p class="lead">A 7 m × 2 m wall contains two windows of 0.7 m × 1 m, each with U = 3.40 W/m²K. The rest of the wall is a five-layer construction. Inside is 22 °C, the outside design temperature is −6 °C. Find the total heat loss.</p>
+<div class="grid2">
+ <div class="box"><h4>Given</h4><ul>
+  <li>Brick 10 cm (k = 0.77), air gap 2 cm (k = 0.025)</li>
+  <li>Polystyrene 3 cm (k = 0.035), concrete block 15 cm (k = 0.51)</li>
+  <li>Gypsum 1 cm (k = 0.17) &nbsp;·&nbsp; all k in W/m·K</li>
+  <li>R<sub>si</sub> = 0.12, R<sub>so</sub> = 0.04 m²·K/W</li>
+  <li>2 windows 0.7 × 1 m, U = 3.40 W/m²K</li></ul></div>
+ <div class="box"><h4>Areas</h4><svg viewBox="0 0 340 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+ <rect x="20" y="20" width="294" height="84" fill="#c9c6bc" stroke="#4a5360"/>
+ <rect x="84" y="41" width="29.4" height="42" fill="#d8ecf3" stroke="#1f5f9e" stroke-width="1.4"/>
+ <rect x="220" y="41" width="29.4" height="42" fill="#d8ecf3" stroke="#1f5f9e" stroke-width="1.4"/>
+ <text x="98.7" y="36" text-anchor="middle" font-size="10" fill="#1f5f9e">0.7×1</text>
+ <text x="234.7" y="36" text-anchor="middle" font-size="10" fill="#1f5f9e">0.7×1</text>
+ <line x1="20" y1="120" x2="314" y2="120" stroke="#5b6573"/><line x1="20" y1="114" x2="20" y2="126" stroke="#5b6573"/><line x1="314" y1="114" x2="314" y2="126" stroke="#5b6573"/>
+ <text x="167" y="136" text-anchor="middle" font-size="11" fill="#1d2430">7.0 m</text>
+ <line x1="326" y1="20" x2="326" y2="104" stroke="#5b6573"/><line x1="320" y1="20" x2="332" y2="20" stroke="#5b6573"/><line x1="320" y1="104" x2="332" y2="104" stroke="#5b6573"/>
+ <text x="334" y="66" font-size="11" fill="#1d2430" transform="rotate(90 334 66)" text-anchor="middle">2.0 m</text>
+</svg></div>
+</div>
+<div class="idea"><b class="h">Strategy in plain words</b>
+Heat leaves the room by <b>two separate paths side by side</b>: through the solid wall and through the windows. For each path we find the
+heat flow separately with Q = U·A·ΔT, then <b>add the heat flows</b> (not the resistances — the paths are in parallel). The window area must
+be subtracted from the wall area so it is not counted twice.</div>
+<div class="step"><div class="num">1</div><div><div class="t">Work out the areas</div><div class="why">The windows are holes in the wall, so the solid-wall area is the gross area minus the window area.</div><div class="eq">A<sub>gross</sub> = 7 × 2 = 14 m² &nbsp;·&nbsp; A<sub>windows</sub> = 2 × (0.7 × 1) = 1.4 m²<br>A<sub>wall</sub> = 14 − 1.4 = <b>12.6 m²</b></div></div></div>
+<div class="step"><div class="num">2</div><div><div class="t">Total resistance and U-value of the solid wall</div><div class="why">The two surface resistances plus the five layers are in series, so they add. The U-value is the inverse of the total.</div><table class='calc '><thead><tr><th>Resistance</th><th>Formula</th><th>Substitution</th><th>R (m²·K/W)</th></tr></thead><tbody><tr><td>Inside surface</td><td>R<sub>si</sub> (given)</td><td>—</td><td>0.1200</td></tr><tr><td>Brick, 10 cm</td><td><span class='frac'><span>s</span><span>k</span></span></td><td><span class='frac'><span>0.10</span><span>0.77</span></span></td><td>0.1299</td></tr><tr><td>Air gap, 2 cm</td><td><span class='frac'><span>s</span><span>k</span></span></td><td><span class='frac'><span>0.02</span><span>0.025</span></span></td><td>0.8000</td></tr><tr><td>Polystyrene, 3 cm</td><td><span class='frac'><span>s</span><span>k</span></span></td><td><span class='frac'><span>0.03</span><span>0.035</span></span></td><td>0.8571</td></tr><tr><td>Concrete block, 15 cm</td><td><span class='frac'><span>s</span><span>k</span></span></td><td><span class='frac'><span>0.15</span><span>0.51</span></span></td><td>0.2941</td></tr><tr><td>Gypsum, 1 cm</td><td><span class='frac'><span>s</span><span>k</span></span></td><td><span class='frac'><span>0.01</span><span>0.17</span></span></td><td>0.0588</td></tr><tr><td>Outside surface</td><td>R<sub>so</sub> (given)</td><td>—</td><td>0.0400</td></tr></tbody><tfoot><tr><td>R<sub>total</sub> of wall</td><td></td><td></td><td><b>2.3000</b></td></tr></tfoot></table><div class="eq" style="margin-top:6px">U<sub>wall</sub> = <span class=frac><span>1</span><span>R<sub>total</sub></span></span> = <span class=frac><span>1</span><span>2.3000</span></span> = <b>0.4348 W/m²K</b></div></div></div>
+<div class="fig"><div class="cap">Wall section with temperature profile, layer order as in the wall detail (layer widths not to scale)</div><svg viewBox="0 0 680 318" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+
+<defs>
+ <pattern id="p4-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+   <line x1="0" y1="0" x2="0" y2="7" stroke="#6d7582" stroke-width="1.3"/></pattern>
+ <pattern id="p4-dots" width="9" height="9" patternUnits="userSpaceOnUse">
+   <circle cx="2" cy="2" r="1.1" fill="#8a8a80"/><circle cx="6.5" cy="6.5" r="0.8" fill="#8a8a80"/></pattern>
+ <pattern id="p4-brick" width="24" height="12" patternUnits="userSpaceOnUse">
+   <path d="M0 0H24M0 6H24M6 0V6M18 6V12" stroke="#a9533a" stroke-width="0.9" fill="none"/></pattern>
+ <marker id="p4-ah-warm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+   <path d="M0 0L10 5L0 10z" fill="#b5351c"/></marker>
+</defs>
+<rect x="10" y="8" width="160" height="214" fill="#fcebe6"/>
+<rect x="510" y="8" width="160" height="214" fill="#e7eef8"/>
+<text x="20" y="28" text-anchor="start" font-size="11" font-weight="700" letter-spacing="1.2" fill="#a3341c">INSIDE</text>
+<text x="20" y="46" text-anchor="start" font-size="12" fill="#1d2430">T<tspan baseline-shift='sub' font-size='9'>in</tspan> = 22 °C</text>
+<text x="20" y="62" text-anchor="start" font-size="12" fill="#1d2430">R<tspan baseline-shift='sub' font-size='9'>si</tspan> = 0.12 m²K/W</text>
+<text x="660" y="28" text-anchor="end" font-size="11" font-weight="700" letter-spacing="1.2" fill="#1f5f9e">OUTSIDE</text>
+<text x="660" y="46" text-anchor="end" font-size="12" fill="#1d2430">T<tspan baseline-shift='sub' font-size='9'>out</tspan> = −6 °C</text>
+<text x="660" y="62" text-anchor="end" font-size="12" fill="#1d2430">R<tspan baseline-shift='sub' font-size='9'>so</tspan> = 0.04 m²K/W</text>
+<rect x="170.0" y="8" width="96.2" height="214" fill="#cf7354"/>
+<rect x="170.0" y="8" width="96.2" height="214" fill="url(#p4-brick)" opacity="0.55"/>
+<rect x="170.0" y="8" width="96.2" height="214" fill="none" stroke="#4a5360" stroke-width="1"/>
+<text transform="translate(222.1,214) rotate(-90)" font-size="11" font-weight="600" fill="#1d2430" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Brick · 10 cm</text>
+<rect x="266.2" y="8" width="43.0" height="214" fill="#ffffff"/>
+<line x1="266.2" y1="8" x2="266.2" y2="222" stroke="#7c8591" stroke-dasharray="3 3"/>
+<rect x="266.2" y="8" width="43.0" height="214" fill="none" stroke="#4a5360" stroke-width="1"/>
+<text transform="translate(291.7,214) rotate(-90)" font-size="11" font-weight="600" fill="#1d2430" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Air gap · 20 mm</text>
+<rect x="309.2" y="8" width="52.7" height="214" fill="#f6f6f6"/>
+<rect x="309.2" y="8" width="52.7" height="214" fill="url(#p4-hatch)" opacity="0.55"/>
+<rect x="309.2" y="8" width="52.7" height="214" fill="none" stroke="#4a5360" stroke-width="1"/>
+<text transform="translate(339.5,214) rotate(-90)" font-size="11" font-weight="600" fill="#1d2430" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Polystyrene · 30 mm</text>
+<rect x="361.8" y="8" width="117.8" height="214" fill="#c2c1b8"/>
+<rect x="361.8" y="8" width="117.8" height="214" fill="url(#p4-dots)" opacity="0.55"/>
+<rect x="361.8" y="8" width="117.8" height="214" fill="none" stroke="#4a5360" stroke-width="1"/>
+<text transform="translate(424.7,214) rotate(-90)" font-size="11" font-weight="600" fill="#1d2430" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Concrete block · 15 cm</text>
+<rect x="479.6" y="8" width="30.4" height="214" fill="#efe9dc"/>
+<rect x="479.6" y="8" width="30.4" height="214" fill="none" stroke="#4a5360" stroke-width="1"/>
+<text transform="translate(498.8,214) rotate(-90)" font-size="11" font-weight="600" fill="#1d2430" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">Gypsum · 10 mm</text>
+<polyline points="28.0,92.0 110.0,92.0 170.0,97.6 266.2,103.7 309.2,141.3 361.8,181.5 479.6,195.4 510.0,198.1 570.0,200.0 652.0,200.0" fill="none" stroke="#b5351c" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="170.0" y1="97.6" x2="170.0" y2="229" stroke="#b5351c" stroke-width="0.8" stroke-dasharray="2 2"/>
+<circle cx="170.0" cy="97.6" r="3.6" fill="#ffffff" stroke="#b5351c" stroke-width="1.8"/>
+<text x="170.0" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#a3341c">20.54 °C</text>
+<line x1="266.2" y1="103.7" x2="266.2" y2="245" stroke="#b5351c" stroke-width="0.8" stroke-dasharray="2 2"/>
+<circle cx="266.2" cy="103.7" r="3.6" fill="#ffffff" stroke="#b5351c" stroke-width="1.8"/>
+<text x="266.2" y="256" text-anchor="middle" font-size="11" font-weight="600" fill="#a3341c">18.96 °C</text>
+<line x1="309.2" y1="141.3" x2="309.2" y2="229" stroke="#b5351c" stroke-width="0.8" stroke-dasharray="2 2"/>
+<circle cx="309.2" cy="141.3" r="3.6" fill="#ffffff" stroke="#b5351c" stroke-width="1.8"/>
+<text x="309.2" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#a3341c">9.22 °C</text>
+<line x1="361.8" y1="181.5" x2="361.8" y2="245" stroke="#b5351c" stroke-width="0.8" stroke-dasharray="2 2"/>
+<circle cx="361.8" cy="181.5" r="3.6" fill="#ffffff" stroke="#b5351c" stroke-width="1.8"/>
+<text x="361.8" y="256" text-anchor="middle" font-size="11" font-weight="600" fill="#a3341c">−1.22 °C</text>
+<line x1="479.6" y1="195.4" x2="479.6" y2="229" stroke="#b5351c" stroke-width="0.8" stroke-dasharray="2 2"/>
+<circle cx="479.6" cy="195.4" r="3.6" fill="#ffffff" stroke="#b5351c" stroke-width="1.8"/>
+<text x="479.6" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#a3341c">−4.80 °C</text>
+<line x1="510.0" y1="198.1" x2="510.0" y2="245" stroke="#b5351c" stroke-width="0.8" stroke-dasharray="2 2"/>
+<circle cx="510.0" cy="198.1" r="3.6" fill="#ffffff" stroke="#b5351c" stroke-width="1.8"/>
+<text x="510.0" y="256" text-anchor="middle" font-size="11" font-weight="600" fill="#a3341c">−5.51 °C</text>
+<line x1="40" y1="284" x2="640" y2="284" stroke="#b5351c" stroke-width="2.2" marker-end="url(#p4-ah-warm)"/>
+<text x="340.0" y="308" text-anchor="middle" font-size="12" font-weight="700" fill="#a3341c">q = 12.17 W/m² through the opaque wall</text>
+</svg>
+ <div class="read"><b>How to read it:</b> the steepest drops are across the 2 cm air gap (≈ 9.7 °C) and the 3 cm polystyrene (≈ 10.4 °C) — the two layers with the lowest k. The brick, block and gypsum change the temperature much less.</div></div>
+<div class="step"><div class="num">3</div><div><div class="t">Heat loss through each path</div><div class="why">Use Q = U · A · ΔT with ΔT = 22 − (−6) = 28 K for the wall and for the windows.</div><div class="eq">Q<sub>wall</sub> = 0.4348 × 12.6 × 28 = <b>153.4 W</b><br>Q<sub>windows</sub> = 3.40 × 1.4 × 28 = <b>133.3 W</b></div></div></div>
+<div class="step"><div class="num">4</div><div><div class="t">Total heat loss</div><div class="why">The two paths work in parallel, so their heat flows add up.</div><div class="eq">Q<sub>total</sub> = Q<sub>wall</sub> + Q<sub>windows</sub> = 153.4 + 133.3 = <b>286.7 W</b></div></div></div>
+<div class="answer"><div><div class="lbl">Answer</div><div class="sub">The 7 m × 2 m wall section loses about 287 W in design conditions.</div></div><div class="val">Q ≈ 287 W</div></div>
+<div class="takeaway"><div class="big">46%<small>LOST BY WINDOWS</small></div><div>
+ <div class="bar"><span>Wall, 12.6 m²</span><div class="track"><div class="fill" style="width:100.0%;background:#1e6b4f"></div><span>153 W</span></div></div><div class="bar"><span>Windows, 1.4 m²</span><div class="track"><div class="fill" style="width:86.9%;background:#b5351c"></div><span>133 W</span></div></div>
+ <p style="font-size:9.2pt;color:#384150;margin-top:4px">The windows are only 10% of the area but lose almost as much heat as the whole wall, because their U-value (3.40) is about 8× the wall's (0.43).</p></div></div>
+
+<div class="newpage"></div>
+<h3 style="margin-top:0">Check the answer — common mistakes</h3>
+<table class="calc">
+ <thead><tr><th>Mistake</th><th>Why it is wrong</th><th>Wrong result</th></tr></thead>
+ <tbody>
+  <tr><td>Using 14 m² for the wall</td><td style="text-align:left">The window area would be counted twice (as wall and as window)</td><td>≈ 304 W</td></tr>
+  <tr><td>Counting only one window</td><td style="text-align:left">U = 3.40 W/m²K is for <b>each</b> window and there are two</td><td>≈ 229 W</td></tr>
+  <tr><td>Thickness left in cm</td><td style="text-align:left">s must be in metres: 10 cm = 0.10 m, so R = <span class=frac><span>0.10</span><span>0.77</span></span>, not <span class=frac><span>10</span><span>0.77</span></span></td><td>far too small Q</td></tr>
+  <tr><td>Adding windows as a layer</td><td style="text-align:left">Wall and windows are side by side (parallel): add the <b>heat flows</b>, not the resistances</td><td>wrong method</td></tr>
+ </tbody>
+</table>
+<div class="idea" style="margin-top:12px"><b class="h">Final check</b>
+ΔT = 22 − (−6) = 28 K &nbsp;·&nbsp; A<sub>wall</sub> = 14 − 1.4 = 12.6 m² &nbsp;·&nbsp; R<sub>total</sub> = 2.300 m²·K/W &nbsp;·&nbsp; U = 0.4348 W/m²K<br>
+Q = 153.4 W (wall) + 133.3 W (windows) = <b>286.7 W ≈ 287 W</b>. The order of the layers does not change the answer, because series resistances simply add.</div>
+</body></html>
