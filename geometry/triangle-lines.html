@@ -93,6 +93,16 @@
   .sol::before { color:var(--ink); }
   .ans { color:var(--accent); }
   .tf { border:0; padding:0; }
+  .sol .ln { display:flex; align-items:baseline; gap:4mm; margin:.4mm 0; }
+  .sol .ln > .m { flex:none; min-width:58mm; }
+  .sol .r { color:var(--mute); font-size:9pt; font-family:'IBM Plex Sans','Kantumruy Pro',sans-serif; font-style:normal; font-weight:400; }
+  .sol .tx { margin:.4mm 0; }
+  .sol .hd { font-weight:700; margin:1.8mm 0 .3mm; }
+  .sol .hd:first-of-type { margin-top:.3mm; }
+  body[data-doc="answers"] .ex, body[data-doc="lesson"] .ex { break-inside:auto; }
+  body[data-doc="answers"] .ex > .q, body[data-doc="lesson"] .ex > .q { break-after:avoid; }
+  .sol > p { break-inside:avoid; }
+  .sol .hd { break-after:avoid; }
 </style>
 </head>
 <body data-doc="lesson">
@@ -278,32 +288,59 @@
 <div class="ex"><div class="q"><span class="n">ឧ ១</span><div class="b">
   <p>ចំណុច <span class="m">M</span> នៅលើមេដ្យាទ័រនៃអង្កត់ <span class="m">[AB]</span> ដែល <span class="m">MA = 2x + 1</span> និង <span class="m">MB = x + 4</span> (គិតជា cm)។ រក <span class="m">x</span> និង <span class="m">MA</span>។</p>
 </div></div><div class="sol">
-  <p><span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AB]</span> ⇒ <span class="m">MA = MB</span> ⇒ <span class="m">2x + 1 = x + 4</span> ⇒ <span class="ans m">x = 3</span>។ ដូចនេះ <span class="ans m">MA = 2(3) + 1 = 7 cm</span>។</p>
+  <p class="ln"><span class="m">MA = MB</span><span class="r">លក្ខណៈមេដ្យាទ័រ</span></p>
+  <p class="ln"><span class="m">2x + 1 = x + 4</span><span class="r">ជំនួសតម្លៃ</span></p>
+  <p class="ln"><span class="m">2x − x = 4 − 1</span><span class="r">ផ្លាស់ទីតួ</span></p>
+  <p class="ln"><span class="m ans">x = 3</span></p>
+  <p class="ln"><span class="m">MA = 2(3) + 1</span><span class="r">ជំនួស x = 3</span></p>
+  <p class="ln"><span class="m ans">MA = 7 cm</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">ឧ ២</span><div class="b">
   <p><span class="m">G</span> ជាទីប្រជុំទម្ងន់នៃត្រីកោណ <span class="m">ABC</span> ហើយមេដ្យាន <span class="m">AA′ = 12 cm</span>។ គណនា <span class="m">AG</span> និង <span class="m">GA′</span>។</p>
 </div></div><div class="sol">
-  <p><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span> × 12 = </span><span class="ans m">8 cm</span> ; <span class="m">GA′ = AA′ − AG = 12 − 8 = </span><span class="ans m">4 cm</span>។ ផ្ទៀងផ្ទាត់៖ <span class="m">AG = 2·GA′</span> ✓</p>
+  <p class="ln"><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span>·AA′</span><span class="r">លក្ខណៈទីប្រជុំទម្ងន់</span></p>
+  <p class="ln"><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span> × 12</span></p>
+  <p class="ln"><span class="m ans">AG = 8 cm</span></p>
+  <p class="ln"><span class="m">GA′ = AA′ − AG</span></p>
+  <p class="ln"><span class="m">GA′ = 12 − 8</span></p>
+  <p class="ln"><span class="m ans">GA′ = 4 cm</span></p>
+  <p class="tx">ផ្ទៀងផ្ទាត់៖ <span class="m">8 = 2 × 4</span> ⇒ <span class="m">AG = 2·GA′</span> ✓</p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">ឧ ៣</span><div class="b">
   <p>គេឲ្យ <span class="m">A(1, 2)</span>, <span class="m">B(5, 4)</span>, <span class="m">C(3, 9)</span>។ រកកូអរដោនេនៃទីប្រជុំទម្ងន់ <span class="m">G</span>។</p>
 </div></div><div class="sol">
-  <p class="m">x<sub>G</sub> = <span class="fr"><span>1 + 5 + 3</span><span>3</span></span> = 3 ; y<sub>G</sub> = <span class="fr"><span>2 + 4 + 9</span><span>3</span></span> = 5 ⇒ <span class="ans">G(3, 5)</span></p>
+  <p class="ln"><span class="m">x<sub>G</sub> = <span class="fr"><span>x<sub>A</sub> + x<sub>B</sub> + x<sub>C</sub></span><span>3</span></span></span><span class="r">រូបមន្ត</span></p>
+  <p class="ln"><span class="m">x<sub>G</sub> = <span class="fr"><span>1 + 5 + 3</span><span>3</span></span> = <span class="fr"><span>9</span><span>3</span></span> = 3</span></p>
+  <p class="ln"><span class="m">y<sub>G</sub> = <span class="fr"><span>y<sub>A</sub> + y<sub>B</sub> + y<sub>C</sub></span><span>3</span></span></span><span class="r">រូបមន្ត</span></p>
+  <p class="ln"><span class="m">y<sub>G</sub> = <span class="fr"><span>2 + 4 + 9</span><span>3</span></span> = <span class="fr"><span>15</span><span>3</span></span> = 5</span></p>
+  <p class="ln"><span class="m ans">G(3, 5)</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">ឧ ៤</span><div class="b">
   <p>ត្រីកោណ <span class="m">ABC</span> កែងត្រង់ <span class="m">A</span> ដែល <span class="m">AB = 5 cm</span> និង <span class="m">AC = 12 cm</span>។ រកផ្ចិត និងកាំនៃរង្វង់ចារឹកក្រៅ និងទីតាំងនៃអរតូសង់ <span class="m">H</span>។</p>
 </div></div><div class="sol">
-  <p>ទ្រឹស្ដីបទពីតាករ៖ <span class="m">BC = √(5² + 12²) = √169 = 13 cm</span>។</p>
-  <p>ត្រីកោណកែង ⇒ <span class="m">O</span> ជាចំណុចកណ្ដាលនៃអ៊ីប៉ូតេនុស <span class="m">[BC]</span> ហើយ <span class="ans m">R = <span class="fr"><span>13</span><span>2</span></span> = 6.5 cm</span>។ អរតូសង់ <span class="ans m">H ≡ A</span>។</p>
+  <p class="ln"><span class="m">BC² = AB² + AC²</span><span class="r">ទ្រឹស្ដីបទពីតាករ</span></p>
+  <p class="ln"><span class="m">BC² = 5² + 12²</span></p>
+  <p class="ln"><span class="m">BC² = 25 + 144 = 169</span></p>
+  <p class="ln"><span class="m">BC = √169 = 13 cm</span></p>
+  <p class="tx">ត្រីកោណកែងត្រង់ <span class="m">A</span> ដូចនេះ ផ្ចិត <span class="m">O</span> ជាចំណុចកណ្ដាលនៃអ៊ីប៉ូតេនុស <span class="m">[BC]</span>។</p>
+  <p class="ln"><span class="m">R = <span class="fr"><span>BC</span><span>2</span></span></span></p>
+  <p class="ln"><span class="m ans">R = <span class="fr"><span>13</span><span>2</span></span> = 6.5 cm</span></p>
+  <p class="ln"><span class="m ans">H ≡ A</span><span class="r">អរតូសង់នៅកំពូលមុំកែង</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">ឧ ៥</span><div class="b">
   <p>ក្នុងត្រីកោណ <span class="m">ABC</span>៖ <span class="m">BC = 10 cm</span>, កម្ពស់ <span class="m">AA₁ = 6 cm</span> និង <span class="m">AB = 12 cm</span>។ គណនាក្រឡាផ្ទៃ <span class="m">S</span> និងកម្ពស់ <span class="m">CC₁</span> ដែលចេញពី <span class="m">C</span>។</p>
 </div></div><div class="sol">
-  <p><span class="m">S = <span class="fr"><span>1</span><span>2</span></span> × 10 × 6 = </span><span class="ans m">30 cm²</span> ; <span class="m">CC₁ = <span class="fr"><span>2S</span><span>AB</span></span> = <span class="fr"><span>60</span><span>12</span></span> = </span><span class="ans m">5 cm</span>។</p>
+  <p class="ln"><span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·BC·AA₁</span><span class="r">រូបមន្តក្រឡាផ្ទៃ</span></p>
+  <p class="ln"><span class="m">S = <span class="fr"><span>1</span><span>2</span></span> × 10 × 6</span></p>
+  <p class="ln"><span class="m ans">S = 30 cm²</span></p>
+  <p class="ln"><span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·AB·CC₁</span><span class="r">ក្រឡាផ្ទៃដដែល តែយកបាត AB</span></p>
+  <p class="ln"><span class="m">30 = <span class="fr"><span>1</span><span>2</span></span> × 12 × CC₁</span></p>
+  <p class="ln"><span class="m">30 = 6·CC₁</span></p>
+  <p class="ln"><span class="m ans">CC₁ = <span class="fr"><span>30</span><span>6</span></span> = 5 cm</span></p>
 </div></div>
 
 <p class="end">— ចប់មេរៀន · សូមធ្វើលំហាត់អនុវត្តក្នុងឯកសារ «សន្លឹកលំហាត់» —</p>
@@ -356,8 +393,14 @@
 </div></div>
 <div class="space" style="height:23mm"></div>
 <div class="sol">
-  <p><span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AB]</span> ⇒ <span class="m">MA = MB</span> ⇒ <span class="m">3x − 2 = x + 6</span> ⇒ <span class="m">2x = 8</span> ⇒ <span class="ans m">x = 4</span>។</p>
-  <p><span class="m">MA = 3(4) − 2 = </span><span class="ans m">10 cm</span> (ហើយ <span class="m">MB = 4 + 6 = 10 cm</span> ✓)។</p>
+  <p class="ln"><span class="m">MA = MB</span><span class="r">លក្ខណៈមេដ្យាទ័រ</span></p>
+  <p class="ln"><span class="m">3x − 2 = x + 6</span><span class="r">ជំនួសតម្លៃ</span></p>
+  <p class="ln"><span class="m">3x − x = 6 + 2</span><span class="r">ផ្លាស់ទីតួ</span></p>
+  <p class="ln"><span class="m">2x = 8</span></p>
+  <p class="ln"><span class="m ans">x = 4</span></p>
+  <p class="ln"><span class="m">MA = 3(4) − 2</span><span class="r">ជំនួស x = 4</span></p>
+  <p class="ln"><span class="m ans">MA = 10 cm</span></p>
+  <p class="tx">ផ្ទៀងផ្ទាត់៖ <span class="m">MB = 4 + 6 = 10 cm</span> ✓</p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">៥</span><div class="b">
@@ -368,9 +411,12 @@
 </div></div>
 <div class="space" style="height:23mm"></div>
 <div class="sol">
-  <p><span class="m">I</span> ជាចំណុចកណ្ដាលនៃ <span class="m">[BC]</span> ⇒ <span class="m">BI = <span class="fr"><span>14</span><span>2</span></span> = 7 cm</span>។ ត្រីកោណ <span class="m">MIB</span> កែងត្រង់ <span class="m">I</span>៖</p>
-  <p class="m">MB = √(MI² + BI²) = √(24² + 7²) = √(576 + 49) = √625 = <span class="ans">25 cm</span></p>
-  <p><span class="m">M</span> នៅលើមេដ្យាទ័រ ⇒ <span class="ans m">MC = MB = 25 cm</span>។</p>
+  <p class="ln"><span class="m">BI = <span class="fr"><span>BC</span><span>2</span></span> = <span class="fr"><span>14</span><span>2</span></span> = 7 cm</span><span class="r">I ជាចំណុចកណ្ដាលនៃ [BC]</span></p>
+  <p class="ln"><span class="m">MB² = MI² + BI²</span><span class="r">ពីតាករ ក្នុងត្រីកោណ MIB កែងត្រង់ I</span></p>
+  <p class="ln"><span class="m">MB² = 24² + 7²</span></p>
+  <p class="ln"><span class="m">MB² = 576 + 49 = 625</span></p>
+  <p class="ln"><span class="m ans">MB = √625 = 25 cm</span></p>
+  <p class="ln"><span class="m ans">MC = MB = 25 cm</span><span class="r">M នៅលើមេដ្យាទ័រ</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">៦</span><div class="b">
@@ -379,9 +425,17 @@
 </div></div>
 <div class="space" style="height:30mm"></div>
 <div class="sol">
-  <p>ក) <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AB]</span> ⇒ <span class="ans m">MB = MA = 7 cm</span>។ <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AC]</span> ⇒ <span class="ans m">MC = MA = 7 cm</span>។</p>
-  <p>ខ) <span class="m">MB = MC</span> (= 7 cm) ⇒ <span class="m">M</span> ស្មើចម្ងាយពី <span class="m">B</span> និង <span class="m">C</span> ⇒ <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span>។</p>
-  <p>គ) <span class="m">M</span> ជាចំណុចប្រសព្វនៃមេដ្យាទ័រទាំងបី ⇒ <span class="ans"><span class="m">M ≡ O</span> ជាផ្ចិតរង្វង់ចារឹកក្រៅត្រីកោណ ABC</span> ដែលមានកាំ <span class="m">R = 7 cm</span>។</p>
+  <p class="hd">ក)</p>
+  <p class="ln"><span class="m ans">MB = MA = 7 cm</span><span class="r">M នៅលើមេដ្យាទ័រនៃ [AB]</span></p>
+  <p class="ln"><span class="m ans">MC = MA = 7 cm</span><span class="r">M នៅលើមេដ្យាទ័រនៃ [AC]</span></p>
+  <p class="hd">ខ)</p>
+  <p class="ln"><span class="m">MB = MC</span><span class="r">ព្រោះទាំងពីរស្មើ 7 cm</span></p>
+  <p class="tx">⇒ <span class="m">M</span> ស្មើចម្ងាយពី <span class="m">B</span> និង <span class="m">C</span></p>
+  <p class="tx ans">⇒ <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span> <span class="r">(លក្ខណៈច្រាស)</span></p>
+  <p class="hd">គ)</p>
+  <p class="tx"><span class="m">M</span> នៅលើមេដ្យាទ័រទាំងបី</p>
+  <p class="tx ans">⇒ <span class="m">M ≡ O</span> ជាផ្ចិតរង្វង់ចារឹកក្រៅត្រីកោណ <span class="m">ABC</span></p>
+  <p class="ln"><span class="m">R = MA = 7 cm</span></p>
 </div></div>
 
 <h2>គ. មេដ្យាន និងទីប្រជុំទម្ងន់</h2>
@@ -391,7 +445,12 @@
 </div></div>
 <div class="space" style="height:15mm"></div>
 <div class="sol">
-  <p><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span> × 15 = </span><span class="ans m">10 cm</span> ; <span class="m">GM = <span class="fr"><span>1</span><span>3</span></span> × 15 = </span><span class="ans m">5 cm</span>។</p>
+  <p class="ln"><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span>·AM</span><span class="r">លក្ខណៈទីប្រជុំទម្ងន់</span></p>
+  <p class="ln"><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span> × 15</span></p>
+  <p class="ln"><span class="m ans">AG = 10 cm</span></p>
+  <p class="ln"><span class="m">GM = <span class="fr"><span>1</span><span>3</span></span>·AM</span></p>
+  <p class="ln"><span class="m">GM = <span class="fr"><span>1</span><span>3</span></span> × 15</span></p>
+  <p class="ln"><span class="m ans">GM = 5 cm</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">៨</span><div class="b">
@@ -399,7 +458,12 @@
 </div></div>
 <div class="space" style="height:15mm"></div>
 <div class="sol">
-  <p><span class="m">BG = 2·GB′ = 2 × 4 = </span><span class="ans m">8 cm</span> ; <span class="m">BB′ = BG + GB′ = 8 + 4 = </span><span class="ans m">12 cm</span> (ឬ <span class="m">BB′ = 3·GB′</span>)។</p>
+  <p class="ln"><span class="m">BG = 2·GB′</span><span class="r">លក្ខណៈទីប្រជុំទម្ងន់</span></p>
+  <p class="ln"><span class="m">BG = 2 × 4</span></p>
+  <p class="ln"><span class="m ans">BG = 8 cm</span></p>
+  <p class="ln"><span class="m">BB′ = BG + GB′</span></p>
+  <p class="ln"><span class="m">BB′ = 8 + 4</span></p>
+  <p class="ln"><span class="m ans">BB′ = 12 cm</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">៩</span><div class="b">
@@ -407,7 +471,11 @@
 </div></div>
 <div class="space" style="height:15mm"></div>
 <div class="sol">
-  <p class="m">x<sub>G</sub> = <span class="fr"><span>−2 + 4 + 1</span><span>3</span></span> = 1 ; y<sub>G</sub> = <span class="fr"><span>1 + 3 + 8</span><span>3</span></span> = 4 ⇒ <span class="ans">G(1, 4)</span></p>
+  <p class="ln"><span class="m">x<sub>G</sub> = <span class="fr"><span>x<sub>A</sub> + x<sub>B</sub> + x<sub>C</sub></span><span>3</span></span></span><span class="r">រូបមន្ត</span></p>
+  <p class="ln"><span class="m">x<sub>G</sub> = <span class="fr"><span>−2 + 4 + 1</span><span>3</span></span> = <span class="fr"><span>3</span><span>3</span></span> = 1</span></p>
+  <p class="ln"><span class="m">y<sub>G</sub> = <span class="fr"><span>y<sub>A</sub> + y<sub>B</sub> + y<sub>C</sub></span><span>3</span></span></span><span class="r">រូបមន្ត</span></p>
+  <p class="ln"><span class="m">y<sub>G</sub> = <span class="fr"><span>1 + 3 + 8</span><span>3</span></span> = <span class="fr"><span>12</span><span>3</span></span> = 4</span></p>
+  <p class="ln"><span class="m ans">G(1, 4)</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">១០</span><div class="b">
@@ -415,8 +483,14 @@
 </div></div>
 <div class="space" style="height:23mm"></div>
 <div class="sol">
-  <p class="m">x<sub>G</sub> = <span class="fr"><span>0 + 6 + x<sub>C</sub></span><span>3</span></span> = 3 ⇒ 6 + x<sub>C</sub> = 9 ⇒ x<sub>C</sub> = 3</p>
-  <p class="m">y<sub>G</sub> = <span class="fr"><span>0 + 0 + y<sub>C</sub></span><span>3</span></span> = 2 ⇒ y<sub>C</sub> = 6 ⇒ <span class="ans">C(3, 6)</span></p>
+  <p class="ln"><span class="m">x<sub>G</sub> = <span class="fr"><span>x<sub>A</sub> + x<sub>B</sub> + x<sub>C</sub></span><span>3</span></span></span><span class="r">រូបមន្ត</span></p>
+  <p class="ln"><span class="m">3 = <span class="fr"><span>0 + 6 + x<sub>C</sub></span><span>3</span></span></span><span class="r">ជំនួសតម្លៃ</span></p>
+  <p class="ln"><span class="m">9 = 6 + x<sub>C</sub></span><span class="r">គុណអង្គទាំងពីរនឹង 3</span></p>
+  <p class="ln"><span class="m">x<sub>C</sub> = 3</span></p>
+  <p class="ln"><span class="m">y<sub>G</sub> = <span class="fr"><span>y<sub>A</sub> + y<sub>B</sub> + y<sub>C</sub></span><span>3</span></span></span><span class="r">រូបមន្ត</span></p>
+  <p class="ln"><span class="m">2 = <span class="fr"><span>0 + 0 + y<sub>C</sub></span><span>3</span></span></span></p>
+  <p class="ln"><span class="m">y<sub>C</sub> = 6</span></p>
+  <p class="ln"><span class="m ans">C(3, 6)</span></p>
 </div></div>
 
 <h2>ឃ. កម្ពស់ អរតូសង់ និងលំហាត់រួម</h2>
@@ -427,11 +501,26 @@
 </div></div>
 <div class="space" style="height:46mm"></div>
 <div class="sol">
-  <p>ក) ពីតាករ៖ <span class="m">BC = √(6² + 8²) = √100 = </span><span class="ans m">10 cm</span>។</p>
-  <p>ខ) ត្រីកោណកែង ⇒ ផ្ចិត <span class="m">O</span> ជាចំណុចកណ្ដាល <span class="m">M</span> នៃអ៊ីប៉ូតេនុស <span class="m">[BC]</span> ហើយ <span class="m">R = <span class="fr"><span>BC</span><span>2</span></span> = </span><span class="ans m">5 cm</span>។</p>
-  <p>គ) <span class="m">M ≡ O</span> ⇒ <span class="m">AM = OA = R = </span><span class="ans m">5 cm</span> (មេដ្យានពីកំពូលមុំកែង = ពាក់កណ្ដាលអ៊ីប៉ូតេនុស)។</p>
-  <p>ឃ) <span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·AB·AC = <span class="fr"><span>1</span><span>2</span></span>·6·8 = 24 cm²</span>។ ម្យ៉ាងទៀត <span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·BC·AK</span> ⇒ <span class="m">AK = <span class="fr"><span>2S</span><span>BC</span></span> = <span class="fr"><span>48</span><span>10</span></span> = </span><span class="ans m">4.8 cm</span>។</p>
-  <p>ង) ត្រីកោណកែងត្រង់ <span class="m">A</span> ⇒ <span class="ans m">H ≡ A</span>។</p>
+  <p class="hd">ក)</p>
+  <p class="ln"><span class="m">BC² = AB² + AC²</span><span class="r">ទ្រឹស្ដីបទពីតាករ</span></p>
+  <p class="ln"><span class="m">BC² = 6² + 8² = 36 + 64 = 100</span></p>
+  <p class="ln"><span class="m ans">BC = 10 cm</span></p>
+  <p class="hd">ខ)</p>
+  <p class="tx">ត្រីកោណកែង ⇒ ផ្ចិត <span class="m">O</span> ជាចំណុចកណ្ដាល <span class="m">M</span> នៃអ៊ីប៉ូតេនុស <span class="m">[BC]</span></p>
+  <p class="ln"><span class="m">R = <span class="fr"><span>BC</span><span>2</span></span> = <span class="fr"><span>10</span><span>2</span></span></span></p>
+  <p class="ln"><span class="m ans">R = 5 cm</span></p>
+  <p class="hd">គ)</p>
+  <p class="ln"><span class="m">AM = OA</span><span class="r">ព្រោះ M ≡ O</span></p>
+  <p class="ln"><span class="m ans">AM = R = 5 cm</span></p>
+  <p class="hd">ឃ)</p>
+  <p class="ln"><span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·AB·AC</span><span class="r">AB និង AC កែងគ្នា</span></p>
+  <p class="ln"><span class="m">S = <span class="fr"><span>1</span><span>2</span></span> × 6 × 8 = 24 cm²</span></p>
+  <p class="ln"><span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·BC·AK</span><span class="r">ក្រឡាផ្ទៃដដែល តែយកបាត BC</span></p>
+  <p class="ln"><span class="m">24 = <span class="fr"><span>1</span><span>2</span></span> × 10 × AK</span></p>
+  <p class="ln"><span class="m">24 = 5·AK</span></p>
+  <p class="ln"><span class="m ans">AK = <span class="fr"><span>24</span><span>5</span></span> = 4.8 cm</span></p>
+  <p class="hd">ង)</p>
+  <p class="ln"><span class="m ans">H ≡ A</span><span class="r">ត្រីកោណកែងត្រង់ A</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">១២</span><div class="b">
@@ -439,7 +528,15 @@
 </div></div>
 <div class="space" style="height:23mm"></div>
 <div class="sol">
-  <p>ក) <span class="m">S = <span class="fr"><span>1</span><span>2</span></span> × 12 × 7 = </span><span class="ans m">42 cm²</span>។ &nbsp; ខ) <span class="m">BE = <span class="fr"><span>2S</span><span>AC</span></span> = <span class="fr"><span>84</span><span>14</span></span> = </span><span class="ans m">6 cm</span>។</p>
+  <p class="hd">ក)</p>
+  <p class="ln"><span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·BC·AD</span><span class="r">រូបមន្តក្រឡាផ្ទៃ</span></p>
+  <p class="ln"><span class="m">S = <span class="fr"><span>1</span><span>2</span></span> × 12 × 7</span></p>
+  <p class="ln"><span class="m ans">S = 42 cm²</span></p>
+  <p class="hd">ខ)</p>
+  <p class="ln"><span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·AC·BE</span><span class="r">ក្រឡាផ្ទៃដដែល តែយកបាត AC</span></p>
+  <p class="ln"><span class="m">42 = <span class="fr"><span>1</span><span>2</span></span> × 14 × BE</span></p>
+  <p class="ln"><span class="m">42 = 7·BE</span></p>
+  <p class="ln"><span class="m ans">BE = <span class="fr"><span>42</span><span>7</span></span> = 6 cm</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">១៣</span><div class="b">
@@ -447,9 +544,20 @@
 </div></div>
 <div class="space" style="height:30mm"></div>
 <div class="sol">
-  <p>ក) កម្ពស់ <span class="m">[AM]</span> ក៏ជាមេដ្យាន ⇒ <span class="m">BM = 3 cm</span> ⇒ <span class="m">h = √(6² − 3²) = √27 = </span><span class="ans m">3√3 ≈ 5.20 cm</span>។</p>
-  <p>ខ) <span class="m">AG = <span class="fr"><span>2</span><span>3</span></span>h = <span class="fr"><span>2</span><span>3</span></span> × 3√3 = </span><span class="ans m">2√3 ≈ 3.46 cm</span>។</p>
-  <p>គ) ក្នុងត្រីកោណសម័ង្ស <span class="m">O ≡ G</span> ⇒ <span class="m">R = OA = AG = </span><span class="ans m">2√3 ≈ 3.46 cm</span>។</p>
+  <p class="hd">ក)</p>
+  <p class="tx">ក្នុងត្រីកោណសម័ង្ស កម្ពស់ <span class="m">[AM]</span> ក៏ជាមេដ្យានដែរ</p>
+  <p class="ln"><span class="m">BM = <span class="fr"><span>6</span><span>2</span></span> = 3 cm</span></p>
+  <p class="ln"><span class="m">h² = AB² − BM²</span><span class="r">ពីតាករ ក្នុងត្រីកោណ ABM</span></p>
+  <p class="ln"><span class="m">h² = 6² − 3² = 36 − 9 = 27</span></p>
+  <p class="ln"><span class="m ans">h = √27 = 3√3 ≈ 5.20 cm</span></p>
+  <p class="hd">ខ)</p>
+  <p class="ln"><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span>·h</span><span class="r">លក្ខណៈទីប្រជុំទម្ងន់</span></p>
+  <p class="ln"><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span> × 3√3</span></p>
+  <p class="ln"><span class="m ans">AG = 2√3 ≈ 3.46 cm</span></p>
+  <p class="hd">គ)</p>
+  <p class="ln"><span class="m">O ≡ G</span><span class="r">ត្រីកោណសម័ង្ស</span></p>
+  <p class="ln"><span class="m">R = OA = AG</span></p>
+  <p class="ln"><span class="m ans">R = 2√3 ≈ 3.46 cm</span></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">១៤</span><div class="b">
@@ -457,9 +565,15 @@
 </div></div>
 <div class="space" style="height:38mm"></div>
 <div class="sol">
-  <p><span class="m">AB = AC</span> ⇒ <span class="m">A</span> ស្មើចម្ងាយពី <span class="m">B</span> និង <span class="m">C</span> ⇒ <span class="m">A</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span>។</p>
-  <p><span class="m">MB = MC</span> ⇒ <span class="m">M</span> ក៏នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span> ដែរ។</p>
-  <p>ពីរចំណុចផ្សេងគ្នាកំណត់បន្ទាត់តែមួយ ⇒ <span class="m">(AM)</span> ជាមេដ្យាទ័រនៃ <span class="m">[BC]</span> ⇒ <span class="ans m">(AM) ⊥ (BC)</span>។ ដូចនេះ <span class="m">[AM]</span> ចេញពីកំពូល ទៅចំណុចកណ្ដាល (មេដ្យាន) ហើយកែងនឹង <span class="m">[BC]</span> (កម្ពស់)។</p>
+  <p class="ln"><span class="m">AB = AC</span><span class="r">សម្មតិកម្ម</span></p>
+  <p class="tx">⇒ <span class="m">A</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span> <span class="r">(លក្ខណៈច្រាស)</span></p>
+  <p class="ln"><span class="m">MB = MC</span><span class="r">M ជាចំណុចកណ្ដាលនៃ [BC]</span></p>
+  <p class="tx">⇒ <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span></p>
+  <p class="tx"><span class="m">A</span> និង <span class="m">M</span> ជាពីរចំណុចផ្សេងគ្នា នៅលើមេដ្យាទ័រតែមួយ</p>
+  <p class="tx">⇒ <span class="m">(AM)</span> ជាមេដ្យាទ័រនៃ <span class="m">[BC]</span> <span class="r">(ពីរចំណុចកំណត់បន្ទាត់តែមួយ)</span></p>
+  <p class="ln"><span class="m ans">(AM) ⊥ (BC)</span></p>
+  <p class="tx">សន្និដ្ឋាន៖ <span class="m">[AM]</span> ចេញពីកំពូលទៅចំណុចកណ្ដាល → <b>មេដ្យាន</b></p>
+  <p class="tx">ហើយ <span class="m">[AM]</span> កែងនឹង <span class="m">[BC]</span> → <b>កម្ពស់</b></p>
 </div></div>
 
 <div class="ex"><div class="q"><span class="n">១៥</span><div class="b">
@@ -467,10 +581,23 @@
 </div></div>
 <div class="space" style="height:70mm"></div>
 <div class="sol">
-  <p>សង់ <span class="m">[BC] = 7 cm</span> មុន រួចគូរធ្នូកាំ <span class="m">5 cm</span> ពី <span class="m">B</span> និងធ្នូកាំ <span class="m">6 cm</span> ពី <span class="m">C</span>។ ចំណុចប្រសព្វជា <span class="m">A</span>។</p>
-  <p>ផ្ទៀងផ្ទាត់៖ <span class="m">7² = 49 &lt; 5² + 6² = 61</span> ⇒ ត្រីកោណ<b>មុំស្រួច</b> ⇒ <span class="m">O</span>, <span class="m">G</span>, <span class="m">H</span> នៅខាងក្នុងត្រីកោណទាំងអស់។</p>
-  <p>កាំរង្វង់ដែលវាស់បាន គួរតែប្រហែល <span class="ans m">R ≈ 3.6 cm</span> (គណនា៖ <span class="m">S = √(9·4·2·3) = 6√6 ≈ 14.7 cm²</span>, <span class="m">R = <span class="fr"><span>abc</span><span>4S</span></span> = <span class="fr"><span>210</span><span>58.8</span></span> ≈ 3.57 cm</span>)។</p>
-  <p>ឃ) <span class="ans">នៅលើបន្ទាត់តែមួយ គឺបន្ទាត់អឺលែ</span> ហើយ <span class="m">GH ≈ 2·OG</span>។ បើគូរបានច្បាស់លាស់ គួរតែឃើញដូច្នេះ។</p>
+  <p class="hd">របៀបសង់</p>
+  <p class="tx">១. គូរអង្កត់ <span class="m">[BC] = 7 cm</span></p>
+  <p class="tx">២. គូរធ្នូផ្ចិត <span class="m">B</span> កាំ <span class="m">5 cm</span></p>
+  <p class="tx">៣. គូរធ្នូផ្ចិត <span class="m">C</span> កាំ <span class="m">6 cm</span></p>
+  <p class="tx">៤. ធ្នូទាំងពីរប្រសព្វគ្នាត្រង់ <span class="m">A</span></p>
+  <p class="hd">ផ្ទៀងផ្ទាត់ប្រភេទត្រីកោណ</p>
+  <p class="ln"><span class="m">BC² = 7² = 49</span><span class="r">ជ្រុងវែងជាងគេ</span></p>
+  <p class="ln"><span class="m">AB² + AC² = 5² + 6² = 61</span></p>
+  <p class="ln"><span class="m">49 &lt; 61</span><span class="r">ការ៉េជ្រុងវែងជាងគេ តូចជាងផលបូក</span></p>
+  <p class="tx">⇒ ត្រីកោណមុំស្រួច ⇒ O, G, H នៅខាងក្នុងទាំងអស់</p>
+  <p class="hd">កាំរង្វង់ (សម្រាប់ផ្ទៀងផ្ទាត់រង្វាស់)</p>
+  <p class="ln"><span class="m">p = <span class="fr"><span>5 + 6 + 7</span><span>2</span></span> = 9</span><span class="r">កន្លះបរិមាត្រ</span></p>
+  <p class="ln"><span class="m">S = √(9·4·3·2) = √216 ≈ 14.7 cm²</span><span class="r">រូបមន្តហេរ៉ុង</span></p>
+  <p class="ln"><span class="m">R = <span class="fr"><span>abc</span><span>4S</span></span> = <span class="fr"><span>5·6·7</span><span>4 × 14.7</span></span></span></p>
+  <p class="ln"><span class="m ans">R ≈ 3.57 cm</span></p>
+  <p class="hd">ឃ)</p>
+  <p class="tx ans"><span class="m">O</span>, <span class="m">G</span>, <span class="m">H</span> នៅលើបន្ទាត់តែមួយ (បន្ទាត់អឺលែ) ហើយ <span class="m">GH = 2·OG</span></p>
 </div></div>
 
 <p class="end only-ws">— សូមសំណាងល្អ! —</p>
