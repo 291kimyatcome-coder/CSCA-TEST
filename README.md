@@ -36,6 +36,7 @@ Practice material for the **CSCA Mathematics** exam (China Scholastic Competency
 - `Lesson-Triangle-Lines-KM.pdf`: definitions, properties with proofs, figures, a comparison table and 5 worked examples.
 - `Worksheet-Triangle-Lines-KM.pdf`: 15 exercises with space to write, for students.
 - `Answers-Triangle-Lines-KM.pdf`: the same 15 exercises with full solutions, for the teacher.
+- `Poster-Triangle-Lines-KM.pdf` (A3) and `.png`: a one-page step-by-step poster with small figures for each step, from `geometry/poster-triangle-lines.html`.
 
 All three come from `geometry/triangle-lines.html` (open it with `?doc=lesson`, `?doc=worksheet` or `?doc=answers`). The figures are computed from coordinates, so every midpoint, foot of an altitude, O, G and H is exact. Rebuild with `node tools/build-geometry.js` (needs Playwright).
 

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<title>ផ្ទាំងរូបភាព — បន្ទាត់ពិសេសក្នុងត្រីកោណ — Science Master Academic</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/fonts-km.css">
+<style>
+  @page { size: A3; margin: 0; }
+  :root { --ink:#1b1f24; --mute:#5b6470; --accent:#8b1a1a; --navy:#16325c;
+          --med:#1f5fbf; --mdn:#1a7f37; --alt:#c0392b; --rule:#e3e6ea; }
+  * { box-sizing:border-box; }
+  html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body { margin:0; color:var(--ink); background:#fff; font:11.5pt/1.7 'IBM Plex Sans','Kantumruy Pro','DejaVu Sans',sans-serif; }
+  .poster { width:297mm; height:420mm; padding:12mm 14mm 9mm; display:flex; flex-direction:column; overflow:hidden; }
+
+  header { display:flex; justify-content:space-between; align-items:flex-end; padding-bottom:4mm; border-bottom:3px solid var(--accent); }
+  header .school { font-size:12.5pt; font-weight:700; color:var(--navy); }
+  header .school span { color:var(--accent); }
+  header h1 { margin:1mm 0 0; font-size:30pt; line-height:1.45; color:var(--accent); font-weight:700; }
+  header .sub { font-size:13pt; color:var(--mute); font-weight:500; }
+  header .teacher { text-align:right; font-size:11pt; color:var(--mute); }
+  header .teacher b { display:block; font-size:16pt; color:var(--navy); }
+
+  .topic { padding:3mm 0 2.5mm; border-bottom:1px solid var(--rule); }
+  .topic .head { display:flex; align-items:center; gap:4mm; }
+  .topic .num { flex:none; width:13mm; height:13mm; border-radius:50%; color:#fff; font-weight:700; font-size:17pt; display:flex; align-items:center; justify-content:center; }
+  .topic h2 { margin:0; font-size:19pt; line-height:1.45; }
+  .topic h2 small { font-size:11pt; font-weight:500; color:var(--mute); margin-left:2mm; }
+  .topic .def { margin:0 0 0 17mm; font-size:12pt; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:5mm; margin-top:2mm; }
+  .step { position:relative; }
+  .step .fig { height:37mm; display:flex; align-items:center; justify-content:center; }
+  .step .fig svg { display:block; max-height:37mm; }
+  .pill { display:inline-block; color:#fff; font-weight:700; font-size:10pt; padding:0 3mm; border-radius:10px; margin-bottom:.5mm; }
+  .step p { margin:0; font-size:10.8pt; line-height:1.6; }
+  .arrow { position:absolute; right:-4.4mm; top:16mm; font-size:15pt; color:#b7bec8; }
+  .t-med .num, .t-med .pill { background:var(--med); } .t-med h2 { color:var(--med); }
+  .t-mdn .num, .t-mdn .pill { background:var(--mdn); } .t-mdn h2 { color:var(--mdn); }
+  .t-alt .num, .t-alt .pill { background:var(--alt); } .t-alt h2 { color:var(--alt); }
+  .pill.res { background:var(--ink) !important; }
+  .m { font-family:'DejaVu Serif','Cambria','Times New Roman','Kantumruy Pro',serif; font-size:.96em; white-space:nowrap; }
+  .m i { font-style:italic; }
+  .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.8em; line-height:1.15; margin:0 .1em; }
+  .fr > span:first-child { border-bottom:1px solid currentColor; padding:0 .15em; }
+  .key { font-weight:700; }
+
+  .summary { flex:1; display:flex; flex-direction:column; padding-top:4mm; }
+  .summary h2 { margin:0 0 2mm; font-size:17pt; color:var(--accent); line-height:1.45; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr) 1.05fr; gap:6mm; }
+  .col { border-top:4px solid; padding-top:2mm; font-size:11pt; }
+  .col h3 { margin:0; font-size:14pt; line-height:1.5; }
+  .col p { margin:.4mm 0; }
+  .col.c1 { border-color:var(--med); } .col.c1 h3 { color:var(--med); }
+  .col.c2 { border-color:var(--mdn); } .col.c2 h3 { color:var(--mdn); }
+  .col.c3 { border-color:var(--alt); } .col.c3 h3 { color:var(--alt); }
+  .col.c4 { border-color:var(--ink); }
+  .formula { font-size:12.5pt; font-weight:700; }
+  .warn { margin-top:3mm; font-size:11pt; color:var(--ink); }
+  .warn b { color:var(--accent); }
+  footer { margin-top:auto; padding-top:2.5mm; border-top:1px solid var(--rule); display:flex; justify-content:space-between; font-size:10pt; color:var(--mute); }
+  footer b { color:var(--navy); }
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header>
+  <div>
+    <div class="school">សាលាបង្វឹក <span>Science Master Academic</span></div>
+    <h1>បន្ទាត់ពិសេសក្នុងត្រីកោណ</h1>
+    <div class="sub">ពន្យល់មួយជំហានម្ដងៗ · មេដ្យាទ័រ · មេដ្យាន · កម្ពស់ និងអរតូសង់ · ទីប្រជុំទម្ងន់</div>
+  </div>
+  <div class="teacher">គ្រូបង្វឹក<b>ពៅ គឹមយ៉ាត</b>គណិតវិទ្យា · ធរណីមាត្រ</div>
+</header>
+
+<!-- ================= 1. PERPENDICULAR BISECTOR ================= -->
+<section class="topic t-med">
+  <div class="head"><div class="num">១</div><h2>មេដ្យាទ័រ <small>Perpendicular bisector → ផ្ចិតរង្វង់ចារឹកក្រៅ O</small></h2></div>
+  <p class="def">បន្ទាត់ដែល<span class="key">កាត់តាមចំណុចកណ្ដាល</span>នៃជ្រុង ហើយ<span class="key">កែង</span>នឹងជ្រុងនោះ។</p>
+  <div class="steps">
+    <div class="step"><div class="fig" data-fig="med1"></div><span class="pill">ជំហាន ១</span>
+      <p>រកចំណុចកណ្ដាល <span class="m">I</span> នៃ <span class="m">[BC]</span> ដោយវាស់ ឬប្រើកំពាស៖ <span class="m">IB = IC</span>។</p><span class="arrow">➜</span></div>
+    <div class="step"><div class="fig" data-fig="med2"></div><span class="pill">ជំហាន ២</span>
+      <p>គូរបន្ទាត់ <span class="m">(d)</span> កាត់តាម <span class="m">I</span> ហើយកែងនឹង <span class="m">[BC]</span>។ គ្រប់ចំណុច <span class="m">M ∈ (d)</span> មាន <span class="m key">MB = MC</span>។</p><span class="arrow">➜</span></div>
+    <div class="step"><div class="fig" data-fig="med3"></div><span class="pill">ជំហាន ៣</span>
+      <p>ធ្វើដូចគ្នាចំពោះ <span class="m">[AB]</span> និង <span class="m">[AC]</span>។ មេដ្យាទ័រទាំងបីប្រសព្វគ្នាត្រង់ចំណុចតែមួយ <span class="m key">O</span>។</p><span class="arrow">➜</span></div>
+    <div class="step"><div class="fig" data-fig="med4"></div><span class="pill res">លទ្ធផល</span>
+      <p><span class="m key">OA = OB = OC = R</span> ⇒ <span class="m">O</span> ជា<span class="key">ផ្ចិតរង្វង់ចារឹកក្រៅ</span>ត្រីកោណ។</p></div>
+  </div>
+</section>
+
+<!-- ================= 2. MEDIAN ================= -->
+<section class="topic t-mdn">
+  <div class="head"><div class="num">២</div><h2>មេដ្យាន <small>Median → ទីប្រជុំទម្ងន់ G</small></h2></div>
+  <p class="def">អង្កត់ដែលភ្ជាប់<span class="key">កំពូល</span> ទៅ<span class="key">ចំណុចកណ្ដាលនៃជ្រុងឈម</span>។</p>
+  <div class="steps">
+    <div class="step"><div class="fig" data-fig="mdn1"></div><span class="pill">ជំហាន ១</span>
+      <p>រកចំណុចកណ្ដាល <span class="m">A′</span> នៃជ្រុងឈម <span class="m">[BC]</span>៖ <span class="m">A′B = A′C</span>។</p><span class="arrow">➜</span></div>
+    <div class="step"><div class="fig" data-fig="mdn2"></div><span class="pill">ជំហាន ២</span>
+      <p>ភ្ជាប់កំពូល <span class="m">A</span> ទៅ <span class="m">A′</span>។ អង្កត់ <span class="m key">[AA′]</span> ជាមេដ្យាន (មិនចាំបាច់កែងនឹង <span class="m">[BC]</span> ទេ)។</p><span class="arrow">➜</span></div>
+    <div class="step"><div class="fig" data-fig="mdn3"></div><span class="pill">ជំហាន ៣</span>
+      <p>ធ្វើដូចគ្នាពី <span class="m">B</span> និង <span class="m">C</span>។ មេដ្យានទាំងបីប្រសព្វគ្នាត្រង់ <span class="m key">G</span> គឺ<span class="key">ទីប្រជុំទម្ងន់</span>។</p><span class="arrow">➜</span></div>
+    <div class="step"><div class="fig" data-fig="mdn4"></div><span class="pill res">លទ្ធផល</span>
+      <p><span class="m key">AG = <span class="fr"><span>2</span><span>3</span></span>AA′</span> ; <span class="m key">GA′ = <span class="fr"><span>1</span><span>3</span></span>AA′</span><br><span class="m">G( <span class="fr"><span>x<sub>A</sub>+x<sub>B</sub>+x<sub>C</sub></span><span>3</span></span> , <span class="fr"><span>y<sub>A</sub>+y<sub>B</sub>+y<sub>C</sub></span><span>3</span></span> )</span></p></div>
+  </div>
+</section>
+
+<!-- ================= 3. ALTITUDE ================= -->
+<section class="topic t-alt">
+  <div class="head"><div class="num">៣</div><h2>កម្ពស់ <small>Altitude → អរតូសង់ H</small></h2></div>
+  <p class="def">អង្កត់ដែលចេញពី<span class="key">កំពូល</span> ហើយ<span class="key">កែង</span>នឹងជ្រុងឈម (ឬបន្លាយរបស់វា)។</p>
+  <div class="steps">
+    <div class="step"><div class="fig" data-fig="alt1"></div><span class="pill">ជំហាន ១</span>
+      <p>ពីកំពូល <span class="m">A</span> គូរបន្ទាត់កែងនឹង <span class="m">(BC)</span>។ ចំណុច <span class="m">A₁</span> ជា<span class="key">ជើងកម្ពស់</span>៖ <span class="m">(AA₁) ⊥ (BC)</span>។</p><span class="arrow">➜</span></div>
+    <div class="step"><div class="fig" data-fig="alt2"></div><span class="pill">ប្រយ័ត្ន</span>
+      <p>ជើងកម្ពស់ <span class="m">A₁</span> <span class="key">មិនមែន</span>ជាចំណុចកណ្ដាល <span class="m">A′</span> ទេ។ កម្ពស់ ≠ មេដ្យាន (លើកលែងត្រីកោណសមបាត)។</p><span class="arrow">➜</span></div>
+    <div class="step"><div class="fig" data-fig="alt3"></div><span class="pill">ជំហាន ២</span>
+      <p>គូរកម្ពស់ពី <span class="m">B</span> និង <span class="m">C</span> ផង។ កម្ពស់ទាំងបីប្រសព្វគ្នាត្រង់ <span class="m key">H</span> គឺ<span class="key">អរតូសង់</span>។</p><span class="arrow">➜</span></div>
+    <div class="step"><div class="fig" data-fig="alt4"></div><span class="pill res">លទ្ធផល</span>
+      <p>ទីតាំង <span class="m">H</span>៖ មុំស្រួច → <span class="key">ខាងក្នុង</span> · កែង → <span class="key">កំពូលមុំកែង</span> · មុំទាល → <span class="key">ខាងក្រៅ</span>។ <span class="m">S = ½·BC·AA₁</span></p></div>
+  </div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="summary">
+  <h2>សង្ខេប៖ ចាំតែពីរពាក្យ!</h2>
+  <div class="cols">
+    <div class="col c1"><h3>មេដ្យាទ័រ</h3>
+      <p class="formula">ចំណុចកណ្ដាល + កែង</p>
+      <p>ប្រសព្វត្រង់ <span class="m key">O</span> · <span class="m">OA = OB = OC</span></p>
+      <p>ក្នុង / កណ្ដាលអ៊ីប៉ូតេនុស / ក្រៅ</p></div>
+    <div class="col c2"><h3>មេដ្យាន</h3>
+      <p class="formula">កំពូល + ចំណុចកណ្ដាល</p>
+      <p>ប្រសព្វត្រង់ <span class="m key">G</span> · <span class="m">AG = 2·GA′</span></p>
+      <p>នៅខាងក្នុងត្រីកោណជានិច្ច</p></div>
+    <div class="col c3"><h3>កម្ពស់</h3>
+      <p class="formula">កំពូល + កែង</p>
+      <p>ប្រសព្វត្រង់ <span class="m key">H</span> · <span class="m">S = ½·បាត·កម្ពស់</span></p>
+      <p>ក្នុង / កំពូលមុំកែង / ក្រៅ</p></div>
+    <div class="col c4"><h3>ករណីពិសេស</h3>
+      <div style="display:flex;gap:3mm;align-items:center">
+        <div data-fig="iso" style="flex:none"></div>
+        <p style="margin:0">ត្រីកោណសមបាត៖ <span class="m">AM</span> ជាមេដ្យាន កម្ពស់ និងមេដ្យាទ័រ ក្នុងពេលតែមួយ។ ត្រីកោណសម័ង្ស៖ <span class="m key">O ≡ G ≡ H</span>។</p>
+      </div></div>
+  </div>
+  <p class="warn"><b>កុំច្រឡំ៖</b> «មេដ្យាន» និង «មេដ្យាទ័រ» ឈ្មោះស្រដៀងគ្នា តែខុសគ្នា — មេដ្យានចេញពី<b>កំពូល</b> ចំណែកមេដ្យាទ័រ<b>កែង</b>នឹងជ្រុង។ ក្នុងត្រីកោណមិនសម័ង្ស <span class="m">O, G, H</span> នៅលើបន្ទាត់តែមួយ (បន្ទាត់អឺលែ) ហើយ <span class="m">GH = 2·OG</span>។</p>
+</section>
+
+<footer>
+  <div>សាលាបង្វឹក <b>Science Master Academic</b></div>
+  <div>គ្រូបង្វឹក៖ <b>ពៅ គឹមយ៉ាត</b></div>
+</footer>
+</div>
+
+<script>
+(function () {
+  // italic point names in math
+  document.querySelectorAll('.m').forEach(root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    const re = /[A-Z]+|(?<![a-zA-Zក-៿])[a-z](?![a-zA-Z])/g;
+    nodes.forEach(n => {
+      if (!n.textContent.match(re)) return;
+      const span = document.createElement('span');
+      span.innerHTML = n.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(re, s => '<i>' + s + '</i>');
+      n.replaceWith(...span.childNodes);
+    });
+  });
+
+  const P = (x, y) => ({ x, y });
+  const add = (a, b) => P(a.x + b.x, a.y + b.y), sub = (a, b) => P(a.x - b.x, a.y - b.y);
+  const mul = (a, k) => P(a.x * k, a.y * k), dot = (a, b) => a.x * b.x + a.y * b.y;
+  const len = a => Math.hypot(a.x, a.y), unit = a => mul(a, 1 / len(a)), nrm = a => P(-a.y, a.x);
+  const mid = (a, b) => P((a.x + b.x) / 2, (a.y + b.y) / 2);
+  const foot = (p, a, b) => { const d = sub(b, a); return add(a, mul(d, dot(sub(p, a), d) / dot(d, d))); };
+  const circum = (a, b, c) => {
+    const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+    const A = a.x * a.x + a.y * a.y, B = b.x * b.x + b.y * b.y, C = c.x * c.x + c.y * c.y;
+    return P((A * (b.y - c.y) + B * (c.y - a.y) + C * (a.y - b.y)) / d, (A * (c.x - b.x) + B * (a.x - c.x) + C * (b.x - a.x)) / d);
+  };
+  const centroid = (a, b, c) => P((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3);
+  const ortho = (a, b, c) => sub(add(add(a, b), c), mul(circum(a, b, c), 2));
+  const COL = { k: '#1b1f24', med: '#1f5fbf', mdn: '#1a7f37', alt: '#c0392b', g: '#9aa3ae' };
+
+  class Fig {
+    constructor(box) { this.box = box; this.el = []; this.xs = []; this.ys = []; }
+    t(...ps) { ps.forEach(p => { this.xs.push(p.x); this.ys.push(p.y); }); }
+    seg(a, b, c = 'k', w = 1.8, dash) { this.t(a, b); this.el.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${COL[c]}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`); }
+    poly(ps, c = 'k', w = 2) { this.t(...ps); this.el.push(`<polygon points="${ps.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="${COL[c]}" stroke-width="${w}" stroke-linejoin="round"/>`); }
+    circle(o, r, c = 'med') { this.t(P(o.x - r, o.y - r), P(o.x + r, o.y + r)); this.el.push(`<circle cx="${o.x}" cy="${o.y}" r="${r}" fill="none" stroke="${COL[c]}" stroke-width="1.6" stroke-dasharray="6 4"/>`); }
+    dot(p, c = 'k', r = 3) { this.t(p); this.el.push(`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${COL[c]}"/>`); }
+    lab(p, s, dx, dy, c = 'k', opt = {}) {
+      const q = P(p.x + dx, p.y + dy), fs = opt.fs || 19;
+      this.t(P(q.x - fs * 0.32 * s.length - 2, q.y - fs * 0.8), P(q.x + fs * 0.32 * s.length + 2, q.y + fs * 0.35));
+      const fam = opt.sans ? "'IBM Plex Sans','Kantumruy Pro',sans-serif" : "'DejaVu Serif','Times New Roman',serif";
+      this.el.push(`<text x="${q.x}" y="${q.y}" text-anchor="middle" font-family="${fam}" font-style="${opt.sans ? 'normal' : 'italic'}" font-weight="${opt.bold ? 700 : 400}" font-size="${fs}" fill="${COL[c]}">${s}</text>`);
+    }
+    right(p, a, b, s = 10, c = 'k') { const u = mul(unit(sub(a, p)), s), v = mul(unit(sub(b, p)), s); const q = [add(p, u), add(add(p, u), v), add(p, v)]; this.el.push(`<polyline points="${q.map(z => z.x + ',' + z.y).join(' ')}" fill="none" stroke="${COL[c]}" stroke-width="1.4"/>`); }
+    ticks(a, b, n = 1, c = 'k') { const m = mid(a, b), d = unit(sub(b, a)), nn = nrm(d); for (let i = 0; i < n; i++) { const o = add(m, mul(d, (i - (n - 1) / 2) * 5)); this.seg(add(o, mul(nn, -6)), add(o, mul(nn, 6)), c, 1.5); } }
+    svgW(wmm) { const s = this.svg(10), m = s.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number); return s.replace(/style="[^"]+"/, `style="width:${wmm}mm;height:${(wmm * m[3] / m[2]).toFixed(1)}mm"`); }
+    svg(hmm) {
+      let x0, y0, w, h;
+      if (this.box) [x0, y0, w, h] = this.box;
+      else { const pad = 6; x0 = Math.min(...this.xs) - pad; y0 = Math.min(...this.ys) - pad; w = Math.max(...this.xs) + pad - x0; h = Math.max(...this.ys) + pad - y0; }
+      return `<svg viewBox="${x0} ${y0} ${w} ${h}" style="height:${hmm}mm;width:${(hmm * w / h).toFixed(1)}mm" xmlns="http://www.w3.org/2000/svg">${this.el.join('')}</svg>`;
+    }
+  }
+
+  // one triangle for every row, so O, G and H can be compared
+  const A = P(120, 30), B = P(30, 205), C = P(290, 205);
+  const BOX = [0, 0, 325, 240];
+  const O = circum(A, B, C), G = centroid(A, B, C), H = ortho(A, B, C);
+  const A1 = mid(B, C), B1 = mid(A, C), C1 = mid(A, B);
+  const FA = foot(A, B, C), FB = foot(B, A, C), FC = foot(C, A, B);
+  const base = (f, labs = true) => { f.poly([A, B, C]); [A, B, C].forEach(p => f.dot(p)); if (labs) { f.lab(A, 'A', 0, -10); f.lab(B, 'B', -15, 8); f.lab(C, 'C', 15, 8); } };
+  const medLine = (f, p, q) => { const m = mid(p, q), d = unit(sub(O, m)); f.seg(add(m, mul(d, -30)), add(O, mul(d, 40)), 'med', 2); f.right(m, q, O, 9, 'med'); };
+
+  const FIGS = {
+    med1() { const f = new Fig(BOX); base(f); f.ticks(B, A1, 1, 'med'); f.ticks(A1, C, 1, 'med'); f.dot(A1, 'med', 4); f.lab(A1, 'I', 0, 26, 'med'); return f; },
+    med2() {
+      const f = new Fig(BOX); base(f); const M = P(A1.x, 95);
+      f.seg(P(A1.x, 8), P(A1.x, 236), 'med', 2.2); f.lab(P(A1.x, 8), '(d)', 22, 12, 'med');
+      f.seg(M, B, 'k', 1.3, '5 4'); f.seg(M, C, 'k', 1.3, '5 4'); f.ticks(M, B, 2, 'med'); f.ticks(M, C, 2, 'med');
+      f.ticks(B, A1, 1); f.ticks(A1, C, 1); f.right(A1, C, M, 10, 'med'); f.dot(A1); f.dot(M, 'med', 4);
+      f.lab(A1, 'I', -12, 24); f.lab(M, 'M', -18, -4, 'med'); return f;
+    },
+    med3() { const f = new Fig(BOX); base(f); medLine(f, B, C); medLine(f, A, B); medLine(f, C, A); f.dot(O, 'med', 5); f.lab(O, 'O', 15, 27, 'med', { bold: true }); return f; },
+    med4() {
+      const f = new Fig(), R = len(sub(A, O)); f.circle(O, R); base(f);
+      [A, B, C].forEach(p => f.seg(O, p, 'med', 1.8)); f.dot(O, 'med', 5); f.lab(O, 'O', 4, 26, 'med', { bold: true });
+      f.lab(mid(O, A), 'R', 13, 4, 'med'); return f;
+    },
+    mdn1() { const f = new Fig(BOX); base(f); f.ticks(B, A1, 1, 'mdn'); f.ticks(A1, C, 1, 'mdn'); f.dot(A1, 'mdn', 4); f.lab(A1, 'A′', 0, 27, 'mdn'); return f; },
+    mdn2() { const f = new Fig(BOX); base(f); f.ticks(B, A1, 1); f.ticks(A1, C, 1); f.seg(A, A1, 'mdn', 3); f.dot(A1, 'mdn', 4); f.lab(A1, 'A′', 0, 27, 'mdn'); return f; },
+    mdn3() {
+      const f = new Fig(BOX); base(f);
+      f.ticks(B, A1, 1); f.ticks(A1, C, 1); f.ticks(A, B1, 2); f.ticks(B1, C, 2); f.ticks(A, C1, 3); f.ticks(C1, B, 3);
+      [[A, A1], [B, B1], [C, C1]].forEach(([p, q]) => f.seg(p, q, 'mdn', 2.2)); [A1, B1, C1].forEach(p => f.dot(p));
+      f.dot(G, 'mdn', 5); f.lab(G, 'G', 17, -6, 'mdn', { bold: true }); f.lab(A1, 'A′', 0, 27); f.lab(B1, 'B′', 18, -4); f.lab(C1, 'C′', -20, -2); return f;
+    },
+    mdn4() {
+      const f = new Fig([0, 0, 340, 150]), a = P(20, 95), g = P(220, 95), e = P(320, 95);
+      f.seg(a, g, 'mdn', 5); f.seg(g, e, 'k', 5);
+      [P(86.7, 95), P(153.3, 95)].forEach(p => f.seg(add(p, P(0, -7)), add(p, P(0, 7)), 'k', 1.5));
+      [a, e].forEach(p => f.dot(p, 'k', 5)); f.dot(g, 'mdn', 6.5);
+      f.lab(a, 'A', 0, 32); f.lab(g, 'G', 0, 32, 'mdn', { bold: true }); f.lab(e, 'A′', 0, 32);
+      f.seg(P(20, 62), P(220, 62), 'mdn', 1.4); f.seg(P(20, 55), P(20, 69), 'mdn', 1.4); f.seg(P(220, 55), P(220, 69), 'mdn', 1.4);
+      f.seg(P(220, 62), P(320, 62), 'k', 1.4); f.seg(P(320, 55), P(320, 69), 'k', 1.4);
+      f.lab(P(120, 62), '2 ចំណែក', 0, -10, 'mdn', { sans: true, fs: 18, bold: true });
+      f.lab(P(270, 62), '1 ចំណែក', 0, -10, 'k', { sans: true, fs: 18, bold: true });
+      return f;
+    },
+    alt1() { const f = new Fig(BOX); base(f); f.seg(A, FA, 'alt', 3); f.right(FA, C, A, 11, 'alt'); f.dot(FA, 'alt', 4); f.lab(FA, 'A₁', 0, 27, 'alt'); return f; },
+    alt2() {
+      const f = new Fig(BOX); base(f); f.seg(A, A1, 'g', 1.6, '6 4'); f.ticks(B, A1, 1, 'g'); f.ticks(A1, C, 1, 'g'); f.dot(A1, 'g', 4); f.lab(A1, 'A′', 10, 27, 'g');
+      f.seg(A, FA, 'alt', 3); f.right(FA, C, A, 11, 'alt'); f.dot(FA, 'alt', 4); f.lab(FA, 'A₁', -8, 27, 'alt'); return f;
+    },
+    alt3() {
+      const f = new Fig(BOX); base(f);
+      [[A, FA, C], [B, FB, C], [C, FC, A]].forEach(([p, q, r]) => { f.seg(p, q, 'alt', 2.2); f.right(q, r, p, 9, 'alt'); f.dot(q); });
+      f.dot(H, 'alt', 5); f.lab(H, 'H', 17, 4, 'alt', { bold: true }); return f;
+    },
+    alt4() {
+      const out = [];
+      const mk = (a, b, c, lab, rightAt) => {
+        const f = new Fig(), h = ortho(a, b, c), fa = foot(a, b, c), fb = foot(b, a, c), fc = foot(c, a, b);
+        if (lab === 'obt') { f.seg(c, fa, 'g', 1.2, '4 3'); f.seg(c, fb, 'g', 1.2, '4 3'); }
+        f.poly([a, b, c], 'k', 2.2);
+        if (!rightAt) { [[a, fa], [b, fb], [c, fc]].forEach(([p, q]) => f.seg(p, q, 'alt', 1.6)); }
+        else { f.seg(c, fc, 'alt', 1.6); f.right(a, b, c, 11); }
+        if (lab === 'obt') { f.seg(fa, h, 'alt', 1.3, '4 3'); f.seg(fb, h, 'alt', 1.3, '4 3'); f.seg(c, h, 'alt', 1.3, '4 3'); }
+        f.dot(h, 'alt', 5.5); f.lab(h, 'H', lab === 'right' ? -16 : 17, lab === 'right' ? 6 : 6, 'alt', { bold: true });
+        return `<div style="text-align:center">${f.svgW(lab === 'obt' ? 22 : 18)}<div style="font-size:9pt;line-height:1.3">${{ acute: 'មុំស្រួច', right: 'កែង', obt: 'មុំទាល' }[lab]}</div></div>`;
+      };
+      out.push(mk(P(60, 10), P(5, 100), P(125, 100), 'acute'));
+      out.push(mk(P(20, 100), P(20, 15), P(130, 100), 'right', true));
+      out.push(mk(P(5, 100), P(150, 100), P(45, 62), 'obt'));
+      return { svg: () => `<div style="display:flex;align-items:flex-end;gap:2mm">${out.join('')}</div>` };
+    },
+    iso() {
+      const f = new Fig(), a = P(80, 10), b = P(15, 120), c = P(145, 120), m = mid(b, c);
+      f.poly([a, b, c]); f.seg(a, m, 'mdn', 3); f.ticks(a, b, 2); f.ticks(a, c, 2); f.ticks(b, m, 1); f.ticks(m, c, 1); f.right(m, c, a, 10);
+      f.lab(a, 'A', 0, -8); f.lab(b, 'B', -14, 6); f.lab(c, 'C', 14, 6); f.lab(m, 'M', 13, 22); return f;
+    },
+  };
+  document.querySelectorAll('[data-fig]').forEach(el => {
+    const k = el.dataset.fig; el.innerHTML = FIGS[k]().svg(k === 'iso' ? 22 : k === 'mdn4' ? 24 : 35);
+  });
+  document.fonts.ready.then(() => { window.__done = true; });
+})();
+</script>
+</body>
+</html>
