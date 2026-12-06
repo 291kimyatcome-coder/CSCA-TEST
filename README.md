@@ -29,6 +29,16 @@ Practice material for the **CSCA Mathematics** exam (China Scholastic Competency
 
 `All-Lessons-Modules-1-4.pdf` (68 pages) puts all 15 lessons in one file. `All-Exam-Sheets-1-20.pdf` (240 pages) puts all 20 sheets in one file with bookmarks, and `All-Exam-Sheets-1-10.pdf` / `All-Exam-Sheets-11-20.pdf` are half-size versions. Each single file is under 0.5 MB. These sheets are not on the website, so students have not seen them. Rebuild with `node tools/build-bilingual.js` (needs `mathjax@3` and Playwright). Question translations live in `js/khmer.js` and the lesson translations in `js/lessons-km.js`. `node tools/validate.js` checks that every question has a Khmer translation.
 
+## Khmer geometry handouts: special lines in a triangle
+
+`geometry/` holds a Khmer lesson for សាលាបង្វឹក Science Master Academic (គ្រូបង្វឹក ពៅ គឹមយ៉ាត) on the perpendicular bisector (មេដ្យាទ័រ), median (មេដ្យាន), altitude and orthocenter (កម្ពស់ · អរតូសង់) and centroid (ទីប្រជុំទម្ងន់):
+
+- `Lesson-Triangle-Lines-KM.pdf`: definitions, properties with proofs, figures, a comparison table and 5 worked examples.
+- `Worksheet-Triangle-Lines-KM.pdf`: 15 exercises with space to write, for students.
+- `Answers-Triangle-Lines-KM.pdf`: the same 15 exercises with full solutions, for the teacher.
+
+All three come from `geometry/triangle-lines.html` (open it with `?doc=lesson`, `?doc=worksheet` or `?doc=answers`). The figures are computed from coordinates, so every midpoint, foot of an altitude, O, G and H is exact. Rebuild with `node tools/build-geometry.js` (needs Playwright).
+
 ## Collect students' results
 
 **No setup needed:** after each paper the student sees a result summary (name, class, score, correct/wrong/blank, missed questions, score by module) with **Copy result**, **Send on Telegram** and **Share** buttons, and sends it to the teacher.

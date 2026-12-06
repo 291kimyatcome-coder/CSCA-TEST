@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<title>បន្ទាត់ពិសេសក្នុងត្រីកោណ — Science Master Academic</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/fonts-km.css">
+<style>
+  :root { --ink:#1b1f24; --mute:#5b6470; --accent:#8b1a1a; --navy:#16325c;
+          --med:#1f5fbf; --mdn:#1a7f37; --alt:#c0392b; --line:#d5d9df; --soft:#f5f6f8; }
+  * { box-sizing:border-box; }
+  html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body { margin:0; color:var(--ink); font:10.5pt/1.75 'IBM Plex Sans','Kantumruy Pro','DejaVu Sans',sans-serif; background:#fff; }
+  @media screen { body { background:#e9ebee; } .sheet { max-width:210mm; margin:12px auto; background:#fff; padding:12mm 13mm; box-shadow:0 1px 4px rgba(0,0,0,.15);} }
+  table.frame { width:100%; border-collapse:collapse; }
+  table.frame > thead td { padding:0 0 3mm; }
+  .run { display:flex; justify-content:space-between; align-items:baseline; font-size:8.5pt; color:var(--mute); border-bottom:1.5px solid var(--accent); padding-bottom:1.5mm; }
+  .run b { color:var(--accent); font-weight:700; }
+  .run .who b { color:var(--navy); }
+
+  .banner { border:1.5px solid var(--navy); border-radius:6px; padding:5mm 6mm 4mm; margin:1mm 0 5mm; background:linear-gradient(180deg,#f4f7fb,#fff); }
+  .banner .school { font-size:10pt; color:var(--navy); font-weight:700; letter-spacing:.2px; }
+  .banner .school span { color:var(--accent); }
+  .banner h1 { margin:1.5mm 0 0; font-size:19pt; line-height:1.5; color:var(--accent); font-weight:700; }
+  .banner .sub { font-size:10.5pt; color:var(--navy); font-weight:500; }
+  .banner .meta { display:flex; justify-content:space-between; margin-top:2.5mm; padding-top:2mm; border-top:1px dashed #b9c3d1; font-size:9.5pt; }
+  .namebox { display:flex; gap:8mm; margin:0 0 4mm; font-size:10pt; }
+  .namebox div { flex:1; border-bottom:1px dotted #777; padding-bottom:1mm; }
+
+  h2 { font-size:13.5pt; color:#fff; background:var(--navy); padding:1mm 3mm; border-radius:4px; margin:5mm 0 2.5mm; line-height:1.6; break-after:avoid; }
+  h3 { font-size:11.5pt; color:var(--accent); margin:3.5mm 0 1mm; break-after:avoid; line-height:1.6; }
+  p { margin:1mm 0; }
+  ul, ol { margin:1mm 0; padding-left:6mm; }
+  @counter-style kh-alpha { system:alphabetic; symbols:'ក' 'ខ' 'គ' 'ឃ' 'ង' 'ច'; suffix:') '; }
+  ol.kh { list-style:kh-alpha; padding-left:8mm; }
+  li { margin:.6mm 0; }
+  .box { border-radius:5px; padding:2.5mm 3.5mm; margin:2.5mm 0; break-inside:avoid; }
+  .def { border:1.3px solid var(--navy); background:#f3f6fb; }
+  .thm { border:1.3px solid var(--accent); background:#fbf3f2; }
+  .tip { border:1.3px dashed #a77b00; background:#fffaeb; }
+  .box > .tag { display:inline-block; font-weight:700; font-size:9.5pt; color:#fff; padding:0 2.5mm; border-radius:3px; margin-bottom:1mm; }
+  .def > .tag { background:var(--navy); } .thm > .tag { background:var(--accent); } .tip > .tag { background:#a77b00; }
+  .row { display:flex; gap:5mm; align-items:flex-start; break-inside:avoid; }
+  .row > .txt { flex:1; min-width:0; }
+  figure { margin:0; text-align:center; flex:none; }
+  figure svg { display:block; margin:0 auto; }
+  figcaption { font-size:8.5pt; color:var(--mute); line-height:1.4; }
+  .m { font-family:'DejaVu Serif','Cambria','Times New Roman','Kantumruy Pro',serif; font-size:.96em; white-space:nowrap; }
+  .m i { font-style:italic; }
+  .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.82em; line-height:1.15; margin:0 .1em; }
+  .fr > span:first-child { border-bottom:1px solid currentColor; padding:0 .15em; }
+  .eq { text-align:center; margin:1.5mm 0; }
+  .c-med { color:var(--med); font-weight:700; } .c-mdn { color:var(--mdn); font-weight:700; } .c-alt { color:var(--alt); font-weight:700; }
+  table.t { width:100%; border-collapse:collapse; font-size:9.5pt; margin:2mm 0; break-inside:avoid; }
+  table.t th, table.t td { border:1px solid #b9c0ca; padding:1.2mm 2mm; vertical-align:middle; line-height:1.55; }
+  table.t th { background:var(--soft); color:var(--navy); }
+  table.t td.c { text-align:center; }
+  .yes { color:var(--mdn); font-weight:700; } .no { color:#999; }
+  .sw { display:inline-block; width:9mm; height:0; border-top:2.5px solid; vertical-align:middle; margin-right:1.5mm; }
+
+  .ex { margin:3mm 0 1mm; break-inside:avoid; }
+  .ex > .q { display:flex; gap:2mm; }
+  .ex > .q > .n { flex:none; font-weight:700; color:#fff; background:var(--accent); border-radius:3px; padding:0 2mm; height:1.65em; line-height:1.65em; margin-top:.15em; font-size:9.5pt; }
+  .ex > .q > .b { flex:1; min-width:0; }
+  .sol { border-left:3px solid var(--mdn); background:#f1f8f3; padding:1.5mm 3mm; margin:1.5mm 0 0 9mm; border-radius:0 4px 4px 0; }
+  .sol::before { content:'កំណែ'; display:block; font-weight:700; color:var(--mdn); font-size:9.5pt; }
+  .space { margin:1.5mm 0 0 9mm; background-image:repeating-linear-gradient(180deg,transparent 0,transparent 7.5mm,#c9ced6 7.5mm,#c9ced6 7.8mm); }
+  .ans { font-weight:700; color:var(--mdn); }
+  .blank { display:inline-block; min-width:32mm; border-bottom:1px dotted #555; }
+  .tf { display:inline-block; border:1px solid #888; border-radius:3px; padding:0 2mm; font-size:9pt; margin-left:2mm; color:#555; }
+  .pb { break-before:page; }
+  .end { text-align:center; color:var(--mute); font-size:9pt; margin-top:5mm; }
+
+  body[data-doc="lesson"] .only-ex, body[data-doc="lesson"] .only-ws, body[data-doc="lesson"] .only-ans { display:none; }
+  body[data-doc="worksheet"] .only-lesson, body[data-doc="worksheet"] .only-ans, body[data-doc="worksheet"] .sol { display:none; }
+  body[data-doc="answers"] .only-lesson, body[data-doc="answers"] .only-ws, body[data-doc="answers"] .space { display:none; }
+</style>
+</head>
+<body data-doc="lesson">
+<div class="sheet">
+<table class="frame">
+<thead><tr><td>
+  <div class="run">
+    <div><b>សាលាបង្វឹក Science Master Academic</b> · <span class="doc-name">មេរៀន</span></div>
+    <div class="who">គ្រូបង្វឹក៖ <b>ពៅ គឹមយ៉ាត</b></div>
+  </div>
+</td></tr></thead>
+<tbody><tr><td>
+
+<!-- ============================== BANNER ============================== -->
+<div class="banner">
+  <div class="school">សាលាបង្វឹក <span>Science Master Academic</span></div>
+  <h1>បន្ទាត់ពិសេសក្នុងត្រីកោណ</h1>
+  <div class="sub">មេដ្យាទ័រ · មេដ្យាន · កម្ពស់ និងអរតូសង់ · ទីប្រជុំទម្ងន់</div>
+  <div class="meta">
+    <div>មុខវិជ្ជា៖ <b>គណិតវិទ្យា (ធរណីមាត្រ)</b></div>
+    <div class="doc-kind">ឯកសារ៖ <b>មេរៀន</b></div>
+    <div>គ្រូបង្វឹក៖ <b>ពៅ គឹមយ៉ាត</b></div>
+  </div>
+</div>
+
+<div class="namebox only-ws"><div>ឈ្មោះសិស្ស៖</div><div>ថ្នាក់៖</div><div>កាលបរិច្ឆេទ៖</div></div>
+
+<!-- ============================== LESSON ============================== -->
+<section class="only-lesson">
+
+<div class="box tip"><span class="tag">គោលបំណងមេរៀន</span>
+  <p>បន្ទាប់ពីរៀនមេរៀននេះ សិស្សអាច៖</p>
+  <ul>
+    <li>កំណត់ និងគូរ <span class="c-med">មេដ្យាទ័រ</span> <span class="c-mdn">មេដ្យាន</span> និង <span class="c-alt">កម្ពស់</span> នៃត្រីកោណបានត្រឹមត្រូវ។</li>
+    <li>ស្គាល់ចំណុចប្រសព្វ <span class="m">O</span>, <span class="m">G</span>, <span class="m">H</span> និងលក្ខណៈរបស់វា។</li>
+    <li>ប្រើលក្ខណៈទាំងនេះ ដើម្បីគណនាប្រវែង ក្រឡាផ្ទៃ និងកូអរដោនេ។</li>
+    <li>បែងចែកបន្ទាត់ទាំងបីប្រភេទ មិនឲ្យច្រឡំគ្នា។</li>
+  </ul>
+  <p style="font-size:9.5pt;color:var(--mute)">ពណ៌ក្នុងរូប៖ <span class="sw" style="color:var(--med)"></span>មេដ្យាទ័រ &nbsp; <span class="sw" style="color:var(--mdn)"></span>មេដ្យាន &nbsp; <span class="sw" style="color:var(--alt)"></span>កម្ពស់</p>
+</div>
+
+<h2>១. មេដ្យាទ័រនៃអង្កត់</h2>
+<div class="row">
+  <div class="txt">
+    <div class="box def"><span class="tag">និយមន័យ</span>
+      <p><b>មេដ្យាទ័រ</b>នៃអង្កត់ <span class="m">[BC]</span> គឺជាបន្ទាត់ <span class="m">(d)</span> ដែល<b>កាត់តាមចំណុចកណ្ដាល</b> <span class="m">I</span> នៃ <span class="m">[BC]</span> ហើយ<b>កែង</b>នឹង <span class="m">[BC]</span>។</p>
+      <p class="eq m">(d) មេដ្យាទ័រនៃ [BC] ⇔ IB = IC និង (d) ⊥ (BC)</p>
+    </div>
+    <div class="box thm"><span class="tag">សន្និដ្ឋាន (លក្ខណៈមេដ្យាទ័រ)</span>
+      <ul>
+        <li>គ្រប់ចំណុចដែលនៅលើមេដ្យាទ័រនៃអង្កត់មួយ ស្ថិតនៅ<b>ស្មើចម្ងាយ</b>ពីចុងទាំងពីរនៃអង្កត់នោះ។<br><span class="m">M ∈ (d) ⇒ MB = MC</span></li>
+        <li>ច្រាសមកវិញ គ្រប់ចំណុចដែលស្ថិតនៅស្មើចម្ងាយពីចុងទាំងពីរនៃអង្កត់មួយ គឺនៅលើមេដ្យាទ័រនៃអង្កត់នោះ។<br><span class="m">MB = MC ⇒ M ∈ (d)</span></li>
+      </ul>
+    </div>
+  </div>
+  <figure><div data-fig="seg" data-w="60"></div><figcaption>(d) ជាមេដ្យាទ័រនៃ [BC]</figcaption></figure>
+</div>
+
+<h3>សម្រាយបញ្ជាក់ (ហេតុអ្វី MB = MC?)</h3>
+<p>ពិនិត្យត្រីកោណ <span class="m">MIB</span> និង <span class="m">MIC</span>៖</p>
+<ul>
+  <li><span class="m">IB = IC</span> (ព្រោះ <span class="m">I</span> ជាចំណុចកណ្ដាលនៃ <span class="m">[BC]</span>)</li>
+  <li><span class="m">∠MIB = ∠MIC = 90°</span> (ព្រោះ <span class="m">(d) ⊥ (BC)</span>)</li>
+  <li><span class="m">[MI]</span> ជាជ្រុងរួម</li>
+</ul>
+<p>ដូចនេះ ត្រីកោណទាំងពីរប៉ុនគ្នា (ករណី ជ-ម-ជ) ⇒ <span class="m">MB = MC</span>។</p>
+
+<h3>របៀបសង់មេដ្យាទ័រដោយកំពាស និងបន្ទាត់</h3>
+<ol>
+  <li>បើកកំពាសឲ្យវែងជាងពាក់កណ្ដាលនៃ <span class="m">[BC]</span>។</li>
+  <li>ដាក់ចុងកំពាសត្រង់ <span class="m">B</span> រួចគូរធ្នូមួយខាងលើ និងមួយខាងក្រោម <span class="m">[BC]</span>។</li>
+  <li>ធ្វើដូចគ្នាពី <span class="m">C</span> ដោយមិនប្ដូររង្វាស់កំពាស។</li>
+  <li>ធ្នូប្រសព្វគ្នាត្រង់ពីរចំណុច <span class="m">P</span> និង <span class="m">Q</span>។ បន្ទាត់ <span class="m">(PQ)</span> ជាមេដ្យាទ័រនៃ <span class="m">[BC]</span> (ព្រោះ <span class="m">PB = PC</span> និង <span class="m">QB = QC</span>)។</li>
+</ol>
+
+<h2>២. មេដ្យាទ័រទាំងបីនៃត្រីកោណ — ផ្ចិតរង្វង់ចារឹកក្រៅ O</h2>
+<div class="row">
+  <div class="txt">
+    <div class="box thm"><span class="tag">ទ្រឹស្ដីបទ</span>
+      <p>មេដ្យាទ័រទាំងបីនៃជ្រុងត្រីកោណ <span class="m">ABC</span> ប្រសព្វគ្នាត្រង់ចំណុចតែមួយ <span class="m">O</span>។ ចំណុច <span class="m">O</span> ស្មើចម្ងាយពីកំពូលទាំងបី៖</p>
+      <p class="eq m">OA = OB = OC = R</p>
+      <p>ដូចនេះ <span class="m">O</span> ជា<b>ផ្ចិតរង្វង់ចារឹកក្រៅត្រីកោណ</b> (រង្វង់ដែលកាត់តាម <span class="m">A</span>, <span class="m">B</span>, <span class="m">C</span>) ហើយ <span class="m">R</span> ជាកាំ។</p>
+    </div>
+    <p><b>ហេតុអ្វីប្រសព្វត្រង់ចំណុចតែមួយ?</b> <span class="m">O</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AB]</span> ⇒ <span class="m">OA = OB</span>។ <span class="m">O</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span> ⇒ <span class="m">OB = OC</span>។ ដូចនេះ <span class="m">OA = OC</span> ⇒ <span class="m">O</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AC]</span> ផងដែរ។</p>
+  </div>
+  <figure><div data-fig="circ" data-w="66"></div><figcaption>O ជាផ្ចិតរង្វង់ចារឹកក្រៅ</figcaption></figure>
+</div>
+<table class="t">
+  <tr><th>ប្រភេទត្រីកោណ</th><th>ទីតាំងនៃ O</th></tr>
+  <tr><td>ត្រីកោណមុំស្រួច (មុំទាំងបីតូចជាង 90°)</td><td>នៅ<b>ខាងក្នុង</b>ត្រីកោណ</td></tr>
+  <tr><td>ត្រីកោណកែង</td><td>នៅ<b>ចំណុចកណ្ដាលនៃអ៊ីប៉ូតេនុស</b> ⇒ <span class="m">R = <span class="fr"><span>អ៊ីប៉ូតេនុស</span><span>2</span></span></span></td></tr>
+  <tr><td>ត្រីកោណមុំទាល</td><td>នៅ<b>ខាងក្រៅ</b>ត្រីកោណ</td></tr>
+</table>
+
+<h2>៣. មេដ្យាន និង ទីប្រជុំទម្ងន់ G</h2>
+<div class="row">
+  <div class="txt">
+    <div class="box def"><span class="tag">និយមន័យ</span>
+      <p><b>មេដ្យាន</b>នៃត្រីកោណ គឺជាអង្កត់ដែលភ្ជាប់<b>កំពូលមួយ</b> ទៅ<b>ចំណុចកណ្ដាលនៃជ្រុងឈម</b>។ ត្រីកោណមួយមានមេដ្យាន ៣ គឺ <span class="m">[AA′]</span>, <span class="m">[BB′]</span>, <span class="m">[CC′]</span>។</p>
+      <p>មេដ្យានទាំងបីប្រសព្វគ្នាត្រង់ចំណុចតែមួយ <span class="m">G</span> ហៅថា <b>ទីប្រជុំទម្ងន់</b>នៃត្រីកោណ។</p>
+    </div>
+    <div class="box thm"><span class="tag">លក្ខណៈនៃ G</span>
+      <p><span class="m">G</span> នៅលើមេដ្យាននីមួយៗ ត្រង់ចម្ងាយ <span class="m"><span class="fr"><span>2</span><span>3</span></span></span> ពីកំពូល៖</p>
+      <p class="eq m">AG = <span class="fr"><span>2</span><span>3</span></span>AA′ &nbsp;;&nbsp; GA′ = <span class="fr"><span>1</span><span>3</span></span>AA′ &nbsp;;&nbsp; AG = 2·GA′</p>
+      <p>បើ <span class="m">A(x<sub>A</sub>, y<sub>A</sub>)</span>, <span class="m">B(x<sub>B</sub>, y<sub>B</sub>)</span>, <span class="m">C(x<sub>C</sub>, y<sub>C</sub>)</span> នោះ</p>
+      <p class="eq m">G( <span class="fr"><span>x<sub>A</sub> + x<sub>B</sub> + x<sub>C</sub></span><span>3</span></span> , <span class="fr"><span>y<sub>A</sub> + y<sub>B</sub> + y<sub>C</sub></span><span>3</span></span> )</p>
+    </div>
+  </div>
+  <figure><div data-fig="centroid" data-w="64"></div><figcaption>G ជាទីប្រជុំទម្ងន់</figcaption></figure>
+</div>
+<ul>
+  <li><span class="m">G</span> នៅ<b>ខាងក្នុង</b>ត្រីកោណជានិច្ច (មិនដូច <span class="m">O</span> និង <span class="m">H</span>)។</li>
+  <li>មេដ្យានមួយចែកត្រីកោណជាត្រីកោណពីរ ដែលមាន<b>ក្រឡាផ្ទៃស្មើគ្នា</b> (បាតស្មើគ្នា កម្ពស់ដូចគ្នា)។</li>
+  <li>ហេតុអ្វីហៅថា «ទីប្រជុំទម្ងន់»? បើកាត់ក្រដាសកាតុងជារាងត្រីកោណ វាអាចដាក់ឲ្យលំនឹងលើចុងខ្មៅដៃត្រង់ចំណុច <span class="m">G</span>។</li>
+  <li>ក្នុងត្រីកោណកែង មេដ្យានដែលចេញពីកំពូលមុំកែង ស្មើ<b>ពាក់កណ្ដាលអ៊ីប៉ូតេនុស</b> (ព្រោះចំណុចកណ្ដាលអ៊ីប៉ូតេនុស គឺ <span class="m">O</span>)។</li>
+</ul>
+
+<h2>៤. កម្ពស់ និង អរតូសង់ H</h2>
+<div class="row">
+  <div class="txt">
+    <div class="box def"><span class="tag">និយមន័យ</span>
+      <p><b>កម្ពស់</b>ដែលចេញពីកំពូល <span class="m">A</span> គឺជាអង្កត់ <span class="m">[AA₁]</span> ដែល <span class="m">A₁</span> នៅលើបន្ទាត់ <span class="m">(BC)</span> ហើយ <span class="m">(AA₁) ⊥ (BC)</span>។ ចំណុច <span class="m">A₁</span> ហៅថា<b>ជើងកម្ពស់</b>។</p>
+      <p>កម្ពស់ទាំងបី (ឬបន្លាយរបស់វា) ប្រសព្វគ្នាត្រង់ចំណុចតែមួយ <span class="m">H</span> ហៅថា <b>អរតូសង់</b> (orthocenter)។</p>
+    </div>
+    <div class="box thm"><span class="tag">ក្រឡាផ្ទៃត្រីកោណ</span>
+      <p class="eq m">S = <span class="fr"><span>1</span><span>2</span></span>·BC·AA₁ = <span class="fr"><span>1</span><span>2</span></span>·AC·BB₁ = <span class="fr"><span>1</span><span>2</span></span>·AB·CC₁</p>
+      <p>ដូចនេះ បើស្គាល់ <span class="m">S</span> និងជ្រុងមួយ យើងរកកម្ពស់ដែលត្រូវនឹងជ្រុងនោះបាន៖ <span class="m">h = <span class="fr"><span>2S</span><span>ជ្រុង</span></span></span></p>
+    </div>
+  </div>
+  <figure><div data-fig="ortho" data-w="62"></div><figcaption>ត្រីកោណមុំស្រួច៖ H នៅខាងក្នុង</figcaption></figure>
+</div>
+<div class="row">
+  <div class="txt">
+    <table class="t">
+      <tr><th>ប្រភេទត្រីកោណ</th><th>ទីតាំងនៃ H</th></tr>
+      <tr><td>ត្រីកោណមុំស្រួច</td><td>នៅ<b>ខាងក្នុង</b>ត្រីកោណ</td></tr>
+      <tr><td>ត្រីកោណកែងត្រង់ <span class="m">A</span></td><td><b>H ≡ A</b> (នៅកំពូលមុំកែង) ព្រោះជ្រុងជាប់មុំកែងទាំងពីរ ជាកម្ពស់ស្រាប់</td></tr>
+      <tr><td>ត្រីកោណមុំទាល</td><td>នៅ<b>ខាងក្រៅ</b>ត្រីកោណ (ត្រូវបន្លាយជ្រុង និងកម្ពស់)</td></tr>
+    </table>
+    <p>នៅក្នុងត្រីកោណមុំទាល ជើងកម្ពស់ពីរ ធ្លាក់លើ<b>បន្លាយ</b>នៃជ្រុង (បន្ទាត់ដាច់ៗក្នុងរូប)។</p>
+  </div>
+  <figure><div data-fig="obtuse" data-w="56"></div><figcaption>ត្រីកោណមុំទាល៖ H នៅខាងក្រៅ</figcaption></figure>
+</div>
+
+<h2>៥. សង្ខេប និងប្រៀបធៀប</h2>
+<table class="t">
+  <tr><th>បន្ទាត់</th><th>កាត់តាមកំពូល?</th><th>កាត់តាមចំណុចកណ្ដាលជ្រុង?</th><th>កែងនឹងជ្រុង?</th><th>ចំណុចប្រសព្វ</th><th>ទីតាំង</th></tr>
+  <tr><td><span class="sw" style="color:var(--med)"></span><b>មេដ្យាទ័រ</b></td><td class="c no">មិនចាំបាច់</td><td class="c yes">✓</td><td class="c yes">✓</td><td>ផ្ចិតរង្វង់ចារឹកក្រៅ <b class="m">O</b><br><span class="m">OA = OB = OC</span></td><td>ក្នុង / លើអ៊ីប៉ូតេនុស / ក្រៅ</td></tr>
+  <tr><td><span class="sw" style="color:var(--mdn)"></span><b>មេដ្យាន</b></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">មិនចាំបាច់</td><td>ទីប្រជុំទម្ងន់ <b class="m">G</b><br><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span>AA′</span></td><td>ខាងក្នុងជានិច្ច</td></tr>
+  <tr><td><span class="sw" style="color:var(--alt)"></span><b>កម្ពស់</b></td><td class="c yes">✓</td><td class="c no">មិនចាំបាច់</td><td class="c yes">✓</td><td>អរតូសង់ <b class="m">H</b></td><td>ក្នុង / កំពូលមុំកែង / ក្រៅ</td></tr>
+</table>
+<div class="box tip"><span class="tag">វិធីចាំងាយៗ</span>
+  <p><span class="c-med">មេដ្យាទ័រ</span> = ចំណុចកណ្ដាល + កែង &nbsp;·&nbsp; <span class="c-mdn">មេដ្យាន</span> = កំពូល + ចំណុចកណ្ដាល &nbsp;·&nbsp; <span class="c-alt">កម្ពស់</span> = កំពូល + កែង</p>
+</div>
+
+<div class="row">
+  <div class="txt">
+    <h3>ករណីពិសេស៖ ត្រីកោណសមបាត និងត្រីកោណសម័ង្ស</h3>
+    <p>បើ <span class="m">AB = AC</span> (ត្រីកោណសមបាតត្រង់ <span class="m">A</span>) ហើយ <span class="m">M</span> ជាចំណុចកណ្ដាលនៃ <span class="m">[BC]</span> នោះ បន្ទាត់ <span class="m">(AM)</span> ជា<b>មេដ្យាន កម្ពស់ និងមេដ្យាទ័រ</b>ក្នុងពេលតែមួយ (ដូចរូប <span class="m">MBC</span> ក្នុងសៀវភៅ ដែល <span class="m">MB = MC</span>)។</p>
+    <p>ក្នុង<b>ត្រីកោណសម័ង្ស</b> បន្ទាត់ទាំងបីប្រភេទត្រួតគ្នាទាំងអស់ ហើយ <span class="m">O ≡ G ≡ H</span>។ បើជ្រុងមានប្រវែង <span class="m">a</span>៖ កម្ពស់ <span class="m">h = <span class="fr"><span>a√3</span><span>2</span></span></span> និង <span class="m">R = AG = <span class="fr"><span>2</span><span>3</span></span>h = <span class="fr"><span>a√3</span><span>3</span></span></span>។</p>
+  </div>
+  <figure><div data-fig="iso" data-w="52"></div><figcaption>AM៖ មេដ្យាន = កម្ពស់ = មេដ្យាទ័រ</figcaption></figure>
+</div>
+
+<div class="row">
+  <div class="txt">
+    <h3>ចំណេះដឹងបន្ថែម៖ បន្ទាត់អឺលែ (Euler line)</h3>
+    <p>ក្នុងត្រីកោណដែលមិនសម័ង្ស ចំណុច <span class="m">O</span>, <span class="m">G</span>, <span class="m">H</span> ស្ថិតនៅលើបន្ទាត់តែមួយ ហៅថា<b>បន្ទាត់អឺលែ</b> ហើយ <span class="m">G</span> នៅចន្លោះ <span class="m">O</span> និង <span class="m">H</span> ដោយ</p>
+    <p class="eq m">GH = 2·OG</p>
+  </div>
+  <figure><div data-fig="euler" data-w="60"></div><figcaption>O, G, H នៅលើបន្ទាត់តែមួយ</figcaption></figure>
+</div>
+
+<div class="box tip"><span class="tag">កុំច្រឡំ!</span>
+  <ul>
+    <li><b>មេដ្យាន ≠ មេដ្យាទ័រ</b>៖ ឈ្មោះស្រដៀងគ្នា ប៉ុន្តែមេដ្យានចេញពីកំពូល ចំណែកមេដ្យាទ័រកែងនឹងជ្រុង ហើយមិនចាំបាច់កាត់តាមកំពូលទេ។</li>
+    <li><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span>AA′</span> មិនមែន <span class="m">AG = <span class="fr"><span>1</span><span>2</span></span>AA′</span> ទេ។</li>
+    <li>ជើងកម្ពស់ <b>មិនមែន</b>ជាចំណុចកណ្ដាលនៃជ្រុងទេ (លើកលែងតែកម្ពស់ដែលចេញពីកំពូលនៃត្រីកោណសមបាត)។</li>
+  </ul>
+</div>
+
+<h2>៦. ឧទាហរណ៍មានកំណែ</h2>
+
+<div class="ex"><div class="q"><span class="n">ឧ ១</span><div class="b">
+  <p>ចំណុច <span class="m">M</span> នៅលើមេដ្យាទ័រនៃអង្កត់ <span class="m">[AB]</span> ដែល <span class="m">MA = 2x + 1</span> និង <span class="m">MB = x + 4</span> (គិតជា cm)។ រក <span class="m">x</span> និង <span class="m">MA</span>។</p>
+</div></div><div class="sol">
+  <p><span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AB]</span> ⇒ <span class="m">MA = MB</span> ⇒ <span class="m">2x + 1 = x + 4</span> ⇒ <span class="ans m">x = 3</span>។ ដូចនេះ <span class="ans m">MA = 2(3) + 1 = 7 cm</span>។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">ឧ ២</span><div class="b">
+  <p><span class="m">G</span> ជាទីប្រជុំទម្ងន់នៃត្រីកោណ <span class="m">ABC</span> ហើយមេដ្យាន <span class="m">AA′ = 12 cm</span>។ គណនា <span class="m">AG</span> និង <span class="m">GA′</span>។</p>
+</div></div><div class="sol">
+  <p><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span> × 12 = </span><span class="ans m">8 cm</span> ; <span class="m">GA′ = AA′ − AG = 12 − 8 = </span><span class="ans m">4 cm</span>។ ផ្ទៀងផ្ទាត់៖ <span class="m">AG = 2·GA′</span> ✓</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">ឧ ៣</span><div class="b">
+  <p>គេឲ្យ <span class="m">A(1, 2)</span>, <span class="m">B(5, 4)</span>, <span class="m">C(3, 9)</span>។ រកកូអរដោនេនៃទីប្រជុំទម្ងន់ <span class="m">G</span>។</p>
+</div></div><div class="sol">
+  <p class="m">x<sub>G</sub> = <span class="fr"><span>1 + 5 + 3</span><span>3</span></span> = 3 ; y<sub>G</sub> = <span class="fr"><span>2 + 4 + 9</span><span>3</span></span> = 5 ⇒ <span class="ans">G(3, 5)</span></p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">ឧ ៤</span><div class="b">
+  <p>ត្រីកោណ <span class="m">ABC</span> កែងត្រង់ <span class="m">A</span> ដែល <span class="m">AB = 5 cm</span> និង <span class="m">AC = 12 cm</span>។ រកផ្ចិត និងកាំនៃរង្វង់ចារឹកក្រៅ និងទីតាំងនៃអរតូសង់ <span class="m">H</span>។</p>
+</div></div><div class="sol">
+  <p>ទ្រឹស្ដីបទពីតាករ៖ <span class="m">BC = √(5² + 12²) = √169 = 13 cm</span>។</p>
+  <p>ត្រីកោណកែង ⇒ <span class="m">O</span> ជាចំណុចកណ្ដាលនៃអ៊ីប៉ូតេនុស <span class="m">[BC]</span> ហើយ <span class="ans m">R = <span class="fr"><span>13</span><span>2</span></span> = 6.5 cm</span>។ អរតូសង់ <span class="ans m">H ≡ A</span>។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">ឧ ៥</span><div class="b">
+  <p>ក្នុងត្រីកោណ <span class="m">ABC</span>៖ <span class="m">BC = 10 cm</span>, កម្ពស់ <span class="m">AA₁ = 6 cm</span> និង <span class="m">AB = 12 cm</span>។ គណនាក្រឡាផ្ទៃ <span class="m">S</span> និងកម្ពស់ <span class="m">CC₁</span> ដែលចេញពី <span class="m">C</span>។</p>
+</div></div><div class="sol">
+  <p><span class="m">S = <span class="fr"><span>1</span><span>2</span></span> × 10 × 6 = </span><span class="ans m">30 cm²</span> ; <span class="m">CC₁ = <span class="fr"><span>2S</span><span>AB</span></span> = <span class="fr"><span>60</span><span>12</span></span> = </span><span class="ans m">5 cm</span>។</p>
+</div></div>
+
+<p class="end">— ចប់មេរៀន · សូមធ្វើលំហាត់អនុវត្តក្នុងឯកសារ «សន្លឹកលំហាត់» —</p>
+</section>
+
+<!-- ============================== EXERCISES ============================== -->
+<section class="only-ex">
+<p class="only-ws" style="font-size:9.5pt;color:var(--mute)">សេចក្ដីណែនាំ៖ សរសេរកំណែឲ្យបានច្បាស់លាស់ ដោយបញ្ជាក់លក្ខណៈដែលបានប្រើ។ ប្រើបន្ទាត់ និងកំពាសសម្រាប់លំហាត់សំណង់។</p>
+
+<h2>ក. សំណួរទ្រឹស្ដី</h2>
+
+<div class="ex"><div class="q"><span class="n">១</span><div class="b">
+  <p>ចូរបំពេញចន្លោះ៖</p>
+  <ol class="kh">
+    <li>ចំណុចប្រសព្វនៃមេដ្យានទាំងបីនៃត្រីកោណ ហៅថា <span class="blank only-ws"></span><span class="ans only-ans">ទីប្រជុំទម្ងន់ (G)</span>។</li>
+    <li>ចំណុចប្រសព្វនៃមេដ្យាទ័រទាំងបីនៃត្រីកោណ ហៅថា <span class="blank only-ws"></span><span class="ans only-ans">ផ្ចិតរង្វង់ចារឹកក្រៅត្រីកោណ (O)</span>។</li>
+    <li>ចំណុចប្រសព្វនៃកម្ពស់ទាំងបីនៃត្រីកោណ ហៅថា <span class="blank only-ws"></span><span class="ans only-ans">អរតូសង់ (H)</span>។</li>
+    <li>ក្នុងត្រីកោណកែង អរតូសង់ស្ថិតនៅត្រង់ <span class="blank only-ws"></span><span class="ans only-ans">កំពូលមុំកែង</span>។</li>
+    <li>បើ <span class="m">G</span> ជាទីប្រជុំទម្ងន់ និង <span class="m">[AA′]</span> ជាមេដ្យាន នោះ <span class="m">AG = </span><span class="blank only-ws" style="min-width:14mm"></span><span class="ans only-ans m"><span class="fr"><span>2</span><span>3</span></span>AA′</span>។</li>
+  </ol>
+</div></div></div>
+
+<div class="ex"><div class="q"><span class="n">២</span><div class="b">
+  <p>ចូរឆ្លើយ <b>ត្រូវ</b> ឬ <b>ខុស</b>៖</p>
+  <ol class="kh">
+    <li>មេដ្យានរបស់ត្រីកោណ តែងតែកែងនឹងជ្រុងឈម។ <span class="tf only-ws">ត្រូវ / ខុស</span><span class="ans only-ans"> → ខុស</span></li>
+    <li>ទីប្រជុំទម្ងន់ <span class="m">G</span> តែងតែនៅខាងក្នុងត្រីកោណ។ <span class="tf only-ws">ត្រូវ / ខុស</span><span class="ans only-ans"> → ត្រូវ</span></li>
+    <li>អរតូសង់ <span class="m">H</span> អាចនៅខាងក្រៅត្រីកោណ។ <span class="tf only-ws">ត្រូវ / ខុស</span><span class="ans only-ans"> → ត្រូវ (ត្រីកោណមុំទាល)</span></li>
+    <li>បើ <span class="m">MA = MB</span> នោះ <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AB]</span>។ <span class="tf only-ws">ត្រូវ / ខុស</span><span class="ans only-ans"> → ត្រូវ</span></li>
+    <li>ផ្ចិតរង្វង់ចារឹកក្រៅត្រីកោណកែង ស្ថិតនៅត្រង់កំពូលមុំកែង។ <span class="tf only-ws">ត្រូវ / ខុស</span><span class="ans only-ans"> → ខុស (នៅចំណុចកណ្ដាលអ៊ីប៉ូតេនុស)</span></li>
+  </ol>
+</div></div></div>
+
+<div class="ex"><div class="q"><span class="n">៣</span><div class="b">
+  <div class="row">
+    <div class="txt">
+      <p>ក្នុងរូប <span class="m">D</span> ជាចំណុចកណ្ដាលនៃ <span class="m">[BC]</span>, <span class="m">(BE) ⊥ (AC)</span> ហើយបន្ទាត់ <span class="m">(d)</span> កាត់តាមចំណុចកណ្ដាលនៃ <span class="m">[AB]</span> ហើយកែងនឹង <span class="m">[AB]</span>។ ចូរប្រាប់ឈ្មោះបន្ទាត់នីមួយៗ៖</p>
+      <p>(1) <span class="m">[AD]</span> ជា <span class="blank only-ws"></span><span class="ans only-ans">មេដ្យាន (ចេញពី A ទៅចំណុចកណ្ដាល BC)</span></p>
+      <p>(2) <span class="m">[BE]</span> ជា <span class="blank only-ws"></span><span class="ans only-ans">កម្ពស់ (ចេញពី B ហើយកែងនឹង AC)</span></p>
+      <p>(3) <span class="m">(d)</span> ជា <span class="blank only-ws"></span><span class="ans only-ans">មេដ្យាទ័រនៃ [AB]</span></p>
+    </div>
+    <figure><div data-fig="ident" data-w="58"></div></figure>
+  </div>
+</div></div></div>
+
+<h2>ខ. មេដ្យាទ័រ</h2>
+
+<div class="ex"><div class="q"><span class="n">៤</span><div class="b">
+  <p>ចំណុច <span class="m">M</span> នៅលើមេដ្យាទ័រនៃអង្កត់ <span class="m">[AB]</span> ដែល <span class="m">MA = 3x − 2</span> និង <span class="m">MB = x + 6</span> (cm)។ រក <span class="m">x</span> និង <span class="m">MA</span>។</p>
+</div></div>
+<div class="space" style="height:23mm"></div>
+<div class="sol">
+  <p><span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AB]</span> ⇒ <span class="m">MA = MB</span> ⇒ <span class="m">3x − 2 = x + 6</span> ⇒ <span class="m">2x = 8</span> ⇒ <span class="ans m">x = 4</span>។</p>
+  <p><span class="m">MA = 3(4) − 2 = </span><span class="ans m">10 cm</span> (ហើយ <span class="m">MB = 4 + 6 = 10 cm</span> ✓)។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">៥</span><div class="b">
+  <div class="row">
+    <div class="txt"><p>បន្ទាត់ <span class="m">(d)</span> ជាមេដ្យាទ័រនៃ <span class="m">[BC]</span> ហើយកាត់ <span class="m">[BC]</span> ត្រង់ <span class="m">I</span>។ ចំណុច <span class="m">M ∈ (d)</span>។ គេដឹងថា <span class="m">BC = 14 cm</span> និង <span class="m">MI = 24 cm</span>។ គណនា <span class="m">MB</span> និង <span class="m">MC</span>។</p></div>
+    <figure><div data-fig="seg2" data-w="46"></div></figure>
+  </div>
+</div></div>
+<div class="space" style="height:23mm"></div>
+<div class="sol">
+  <p><span class="m">I</span> ជាចំណុចកណ្ដាលនៃ <span class="m">[BC]</span> ⇒ <span class="m">BI = <span class="fr"><span>14</span><span>2</span></span> = 7 cm</span>។ ត្រីកោណ <span class="m">MIB</span> កែងត្រង់ <span class="m">I</span>៖</p>
+  <p class="m">MB = √(MI² + BI²) = √(24² + 7²) = √(576 + 49) = √625 = <span class="ans">25 cm</span></p>
+  <p><span class="m">M</span> នៅលើមេដ្យាទ័រ ⇒ <span class="ans m">MC = MB = 25 cm</span>។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">៦</span><div class="b">
+  <p>ក្នុងត្រីកោណ <span class="m">ABC</span> ចំណុច <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AB]</span> ផង និងលើមេដ្យាទ័រនៃ <span class="m">[AC]</span> ផង ហើយ <span class="m">MA = 7 cm</span>។</p>
+  <p>ក) គណនា <span class="m">MB</span> និង <span class="m">MC</span>។ &nbsp; ខ) បង្ហាញថា <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span>។ &nbsp; គ) តើ <span class="m">M</span> ជាចំណុចអ្វី?</p>
+</div></div>
+<div class="space" style="height:30mm"></div>
+<div class="sol">
+  <p>ក) <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AB]</span> ⇒ <span class="ans m">MB = MA = 7 cm</span>។ <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[AC]</span> ⇒ <span class="ans m">MC = MA = 7 cm</span>។</p>
+  <p>ខ) <span class="m">MB = MC</span> (= 7 cm) ⇒ <span class="m">M</span> ស្មើចម្ងាយពី <span class="m">B</span> និង <span class="m">C</span> ⇒ <span class="m">M</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span>។</p>
+  <p>គ) <span class="m">M</span> ជាចំណុចប្រសព្វនៃមេដ្យាទ័រទាំងបី ⇒ <span class="ans"><span class="m">M ≡ O</span> ជាផ្ចិតរង្វង់ចារឹកក្រៅត្រីកោណ ABC</span> ដែលមានកាំ <span class="m">R = 7 cm</span>។</p>
+</div></div>
+
+<h2>គ. មេដ្យាន និងទីប្រជុំទម្ងន់</h2>
+
+<div class="ex"><div class="q"><span class="n">៧</span><div class="b">
+  <p>ក្នុងត្រីកោណ <span class="m">ABC</span> មេដ្យាន <span class="m">[AM]</span> មានប្រវែង <span class="m">15 cm</span> ហើយ <span class="m">G</span> ជាទីប្រជុំទម្ងន់។ គណនា <span class="m">AG</span> និង <span class="m">GM</span>។</p>
+</div></div>
+<div class="space" style="height:15mm"></div>
+<div class="sol">
+  <p><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span> × 15 = </span><span class="ans m">10 cm</span> ; <span class="m">GM = <span class="fr"><span>1</span><span>3</span></span> × 15 = </span><span class="ans m">5 cm</span>។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">៨</span><div class="b">
+  <p><span class="m">G</span> ជាទីប្រជុំទម្ងន់នៃត្រីកោណ <span class="m">ABC</span> ហើយ <span class="m">B′</span> ជាចំណុចកណ្ដាលនៃ <span class="m">[AC]</span>។ គេដឹងថា <span class="m">GB′ = 4 cm</span>។ គណនា <span class="m">BG</span> និងប្រវែងមេដ្យាន <span class="m">BB′</span>។</p>
+</div></div>
+<div class="space" style="height:15mm"></div>
+<div class="sol">
+  <p><span class="m">BG = 2·GB′ = 2 × 4 = </span><span class="ans m">8 cm</span> ; <span class="m">BB′ = BG + GB′ = 8 + 4 = </span><span class="ans m">12 cm</span> (ឬ <span class="m">BB′ = 3·GB′</span>)។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">៩</span><div class="b">
+  <p>គេឲ្យ <span class="m">A(−2, 1)</span>, <span class="m">B(4, 3)</span>, <span class="m">C(1, 8)</span>។ រកកូអរដោនេនៃទីប្រជុំទម្ងន់ <span class="m">G</span> នៃត្រីកោណ <span class="m">ABC</span>។</p>
+</div></div>
+<div class="space" style="height:15mm"></div>
+<div class="sol">
+  <p class="m">x<sub>G</sub> = <span class="fr"><span>−2 + 4 + 1</span><span>3</span></span> = 1 ; y<sub>G</sub> = <span class="fr"><span>1 + 3 + 8</span><span>3</span></span> = 4 ⇒ <span class="ans">G(1, 4)</span></p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">១០</span><div class="b">
+  <p>ត្រីកោណ <span class="m">ABC</span> មាន <span class="m">A(0, 0)</span>, <span class="m">B(6, 0)</span> ហើយទីប្រជុំទម្ងន់ <span class="m">G(3, 2)</span>។ រកកូអរដោនេនៃកំពូល <span class="m">C</span>។</p>
+</div></div>
+<div class="space" style="height:23mm"></div>
+<div class="sol">
+  <p class="m">x<sub>G</sub> = <span class="fr"><span>0 + 6 + x<sub>C</sub></span><span>3</span></span> = 3 ⇒ 6 + x<sub>C</sub> = 9 ⇒ x<sub>C</sub> = 3</p>
+  <p class="m">y<sub>G</sub> = <span class="fr"><span>0 + 0 + y<sub>C</sub></span><span>3</span></span> = 2 ⇒ y<sub>C</sub> = 6 ⇒ <span class="ans">C(3, 6)</span></p>
+</div></div>
+
+<h2>ឃ. កម្ពស់ អរតូសង់ និងលំហាត់រួម</h2>
+
+<div class="ex"><div class="q"><span class="n">១១</span><div class="b">
+  <p>ត្រីកោណ <span class="m">ABC</span> កែងត្រង់ <span class="m">A</span> ដែល <span class="m">AB = 6 cm</span> និង <span class="m">AC = 8 cm</span>។ <span class="m">M</span> ជាចំណុចកណ្ដាលនៃ <span class="m">[BC]</span> ហើយ <span class="m">[AK]</span> ជាកម្ពស់ចេញពី <span class="m">A</span>។</p>
+  <p>ក) គណនា <span class="m">BC</span>។ &nbsp; ខ) រកផ្ចិត និងកាំ <span class="m">R</span> នៃរង្វង់ចារឹកក្រៅ។ &nbsp; គ) គណនាប្រវែងមេដ្យាន <span class="m">AM</span>។ &nbsp; ឃ) គណនាកម្ពស់ <span class="m">AK</span>។ &nbsp; ង) តើអរតូសង់ <span class="m">H</span> នៅត្រង់ណា?</p>
+</div></div>
+<div class="space" style="height:46mm"></div>
+<div class="sol">
+  <p>ក) ពីតាករ៖ <span class="m">BC = √(6² + 8²) = √100 = </span><span class="ans m">10 cm</span>។</p>
+  <p>ខ) ត្រីកោណកែង ⇒ ផ្ចិត <span class="m">O</span> ជាចំណុចកណ្ដាល <span class="m">M</span> នៃអ៊ីប៉ូតេនុស <span class="m">[BC]</span> ហើយ <span class="m">R = <span class="fr"><span>BC</span><span>2</span></span> = </span><span class="ans m">5 cm</span>។</p>
+  <p>គ) <span class="m">M ≡ O</span> ⇒ <span class="m">AM = OA = R = </span><span class="ans m">5 cm</span> (មេដ្យានពីកំពូលមុំកែង = ពាក់កណ្ដាលអ៊ីប៉ូតេនុស)។</p>
+  <p>ឃ) <span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·AB·AC = <span class="fr"><span>1</span><span>2</span></span>·6·8 = 24 cm²</span>។ ម្យ៉ាងទៀត <span class="m">S = <span class="fr"><span>1</span><span>2</span></span>·BC·AK</span> ⇒ <span class="m">AK = <span class="fr"><span>2S</span><span>BC</span></span> = <span class="fr"><span>48</span><span>10</span></span> = </span><span class="ans m">4.8 cm</span>។</p>
+  <p>ង) ត្រីកោណកែងត្រង់ <span class="m">A</span> ⇒ <span class="ans m">H ≡ A</span>។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">១២</span><div class="b">
+  <p>ក្នុងត្រីកោណ <span class="m">ABC</span>៖ <span class="m">BC = 12 cm</span> ហើយកម្ពស់ <span class="m">[AD]</span> (<span class="m">AD ⊥ BC</span>) មានប្រវែង <span class="m">7 cm</span>។ ក) គណនាក្រឡាផ្ទៃត្រីកោណ។ ខ) បើ <span class="m">AC = 14 cm</span> គណនាកម្ពស់ <span class="m">[BE]</span> ដែលចេញពី <span class="m">B</span>។</p>
+</div></div>
+<div class="space" style="height:23mm"></div>
+<div class="sol">
+  <p>ក) <span class="m">S = <span class="fr"><span>1</span><span>2</span></span> × 12 × 7 = </span><span class="ans m">42 cm²</span>។ &nbsp; ខ) <span class="m">BE = <span class="fr"><span>2S</span><span>AC</span></span> = <span class="fr"><span>84</span><span>14</span></span> = </span><span class="ans m">6 cm</span>។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">១៣</span><div class="b">
+  <p>ត្រីកោណសម័ង្ស <span class="m">ABC</span> មានជ្រុង <span class="m">6 cm</span>។ ក) គណនាកម្ពស់ <span class="m">h</span>។ ខ) គណនា <span class="m">AG</span>។ គ) រកកាំ <span class="m">R</span> នៃរង្វង់ចារឹកក្រៅ។</p>
+</div></div>
+<div class="space" style="height:30mm"></div>
+<div class="sol">
+  <p>ក) កម្ពស់ <span class="m">[AM]</span> ក៏ជាមេដ្យាន ⇒ <span class="m">BM = 3 cm</span> ⇒ <span class="m">h = √(6² − 3²) = √27 = </span><span class="ans m">3√3 ≈ 5.20 cm</span>។</p>
+  <p>ខ) <span class="m">AG = <span class="fr"><span>2</span><span>3</span></span>h = <span class="fr"><span>2</span><span>3</span></span> × 3√3 = </span><span class="ans m">2√3 ≈ 3.46 cm</span>។</p>
+  <p>គ) ក្នុងត្រីកោណសម័ង្ស <span class="m">O ≡ G</span> ⇒ <span class="m">R = OA = AG = </span><span class="ans m">2√3 ≈ 3.46 cm</span>។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">១៤</span><div class="b">
+  <p>(សម្រាយបញ្ជាក់) ត្រីកោណ <span class="m">ABC</span> សមបាតត្រង់ <span class="m">A</span> (<span class="m">AB = AC</span>) ហើយ <span class="m">M</span> ជាចំណុចកណ្ដាលនៃ <span class="m">[BC]</span>។ ចូរបង្ហាញថា <span class="m">(AM) ⊥ (BC)</span>។ ដូចនេះ <span class="m">[AM]</span> ជាមេដ្យាន កម្ពស់ និងនៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span>។</p>
+</div></div>
+<div class="space" style="height:38mm"></div>
+<div class="sol">
+  <p><span class="m">AB = AC</span> ⇒ <span class="m">A</span> ស្មើចម្ងាយពី <span class="m">B</span> និង <span class="m">C</span> ⇒ <span class="m">A</span> នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span>។</p>
+  <p><span class="m">MB = MC</span> ⇒ <span class="m">M</span> ក៏នៅលើមេដ្យាទ័រនៃ <span class="m">[BC]</span> ដែរ។</p>
+  <p>ពីរចំណុចផ្សេងគ្នាកំណត់បន្ទាត់តែមួយ ⇒ <span class="m">(AM)</span> ជាមេដ្យាទ័រនៃ <span class="m">[BC]</span> ⇒ <span class="ans m">(AM) ⊥ (BC)</span>។ ដូចនេះ <span class="m">[AM]</span> ចេញពីកំពូល ទៅចំណុចកណ្ដាល (មេដ្យាន) ហើយកែងនឹង <span class="m">[BC]</span> (កម្ពស់)។</p>
+</div></div>
+
+<div class="ex"><div class="q"><span class="n">១៥</span><div class="b">
+  <p>(សំណង់) សង់ត្រីកោណ <span class="m">ABC</span> ដែល <span class="m">AB = 5 cm</span>, <span class="m">BC = 7 cm</span>, <span class="m">AC = 6 cm</span>។ ក) សង់មេដ្យាទ័រទាំងបី រក <span class="m">O</span> ហើយគូររង្វង់ចារឹកក្រៅ។ ខ) សង់មេដ្យានទាំងបី រក <span class="m">G</span>។ គ) សង់កម្ពស់ទាំងបី រក <span class="m">H</span>។ ឃ) តើ <span class="m">O</span>, <span class="m">G</span>, <span class="m">H</span> នៅលើបន្ទាត់តែមួយឬទេ?</p>
+</div></div>
+<div class="space" style="height:70mm"></div>
+<div class="sol">
+  <p>សង់ <span class="m">[BC] = 7 cm</span> មុន រួចគូរធ្នូកាំ <span class="m">5 cm</span> ពី <span class="m">B</span> និងធ្នូកាំ <span class="m">6 cm</span> ពី <span class="m">C</span>។ ចំណុចប្រសព្វជា <span class="m">A</span>។</p>
+  <p>ផ្ទៀងផ្ទាត់៖ <span class="m">7² = 49 &lt; 5² + 6² = 61</span> ⇒ ត្រីកោណ<b>មុំស្រួច</b> ⇒ <span class="m">O</span>, <span class="m">G</span>, <span class="m">H</span> នៅខាងក្នុងត្រីកោណទាំងអស់។</p>
+  <p>កាំរង្វង់ដែលវាស់បាន គួរតែប្រហែល <span class="ans m">R ≈ 3.6 cm</span> (គណនា៖ <span class="m">S = √(9·4·2·3) = 6√6 ≈ 14.7 cm²</span>, <span class="m">R = <span class="fr"><span>abc</span><span>4S</span></span> = <span class="fr"><span>210</span><span>58.8</span></span> ≈ 3.57 cm</span>)។</p>
+  <p>ឃ) <span class="ans">នៅលើបន្ទាត់តែមួយ គឺបន្ទាត់អឺលែ</span> ហើយ <span class="m">GH ≈ 2·OG</span>។ បើគូរបានច្បាស់លាស់ គួរតែឃើញដូច្នេះ។</p>
+</div></div>
+
+<p class="end only-ws">— សូមសំណាងល្អ! —</p>
+<p class="end only-ans">— ចប់កំណែ · គ្រូបង្វឹក ពៅ គឹមយ៉ាត · Science Master Academic —</p>
+</section>
+
+</td></tr></tbody>
+</table>
+</div>
+
+<script>
+(function () {
+  // ---------- which document ----------
+  const doc = new URLSearchParams(location.search).get('doc') || 'lesson';
+  document.body.dataset.doc = doc;
+  const NAMES = { lesson: 'មេរៀន', worksheet: 'សន្លឹកលំហាត់', answers: 'កំណែលំហាត់ (សម្រាប់គ្រូ)' };
+  document.querySelectorAll('.doc-name').forEach(e => e.textContent = NAMES[doc]);
+  document.querySelector('.doc-kind').innerHTML = 'ឯកសារ៖ <b>' + NAMES[doc] + '</b>';
+
+  // ---------- italic point names in math ----------
+  document.querySelectorAll('.m').forEach(root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => {
+      if (n.parentElement.closest('.fr > span:last-child') && /[ក-៿]/.test(n.textContent)) return;
+      const re = /[A-Z]+|(?<![a-zA-Zក-៿])[a-z](?![a-zA-Z])/g;
+      if (!re.test(n.textContent)) return;
+      const span = document.createElement('span');
+      span.innerHTML = n.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/[A-Z]+|(?<![a-zA-Zក-៿])[a-z](?![a-zA-Z])/g, s => (s === 'cm' ? s : '<i>' + s + '</i>'));
+      n.replaceWith(...span.childNodes);
+    });
+  });
+
+  // ---------- geometry ----------
+  const P = (x, y) => ({ x, y });
+  const add = (a, b) => P(a.x + b.x, a.y + b.y), sub = (a, b) => P(a.x - b.x, a.y - b.y);
+  const mul = (a, k) => P(a.x * k, a.y * k), dot = (a, b) => a.x * b.x + a.y * b.y;
+  const len = a => Math.hypot(a.x, a.y), unit = a => mul(a, 1 / len(a)), nrm = a => P(-a.y, a.x);
+  const mid = (a, b) => P((a.x + b.x) / 2, (a.y + b.y) / 2);
+  const foot = (p, a, b) => { const d = sub(b, a); return add(a, mul(d, dot(sub(p, a), d) / dot(d, d))); };
+  const circum = (a, b, c) => {
+    const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+    const A = a.x * a.x + a.y * a.y, B = b.x * b.x + b.y * b.y, C = c.x * c.x + c.y * c.y;
+    return P((A * (b.y - c.y) + B * (c.y - a.y) + C * (a.y - b.y)) / d, (A * (c.x - b.x) + B * (a.x - c.x) + C * (b.x - a.x)) / d);
+  };
+  const centroid = (a, b, c) => P((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3);
+  const ortho = (a, b, c) => { const o = circum(a, b, c); return sub(add(add(a, b), c), mul(o, 2)); };
+  const COL = { k: '#1b1f24', med: '#1f5fbf', mdn: '#1a7f37', alt: '#c0392b', g: '#8a93a0' };
+
+  class Fig {
+    constructor() { this.el = []; this.xs = []; this.ys = []; }
+    t(...ps) { ps.forEach(p => { this.xs.push(p.x); this.ys.push(p.y); }); }
+    seg(a, b, c = 'k', w = 1.6, dash) { this.t(a, b); this.el.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${COL[c]}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/>`); }
+    poly(ps, c = 'k', w = 1.8) { this.t(...ps); this.el.push(`<polygon points="${ps.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="${COL[c]}" stroke-width="${w}" stroke-linejoin="round"/>`); }
+    through(p, dir, l0, l1, c, w = 1.5, dash) { const u = unit(dir); this.seg(add(p, mul(u, -l0)), add(p, mul(u, l1)), c, w, dash); }
+    circle(o, r, c = 'g') { this.t(P(o.x - r, o.y - r), P(o.x + r, o.y + r)); this.el.push(`<circle cx="${o.x}" cy="${o.y}" r="${r}" fill="none" stroke="${COL[c]}" stroke-width="1.2" stroke-dasharray="5 4"/>`); }
+    dot(p, c = 'k', r = 2.6) { this.t(p); this.el.push(`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${COL[c]}"/>`); }
+    lab(p, s, dx, dy, c = 'k', opt = {}) {
+      const q = P(p.x + dx, p.y + dy), fs = opt.fs || 17;
+      this.t(P(q.x - fs * 0.6 * s.length / 2 - 2, q.y - fs * 0.8), P(q.x + fs * 0.6 * s.length / 2 + 2, q.y + fs * 0.35));
+      const fam = opt.sans ? "'IBM Plex Sans','Kantumruy Pro',sans-serif" : "'DejaVu Serif','Times New Roman',serif";
+      this.el.push(`<text x="${q.x}" y="${q.y}" text-anchor="middle" font-family="${fam}" font-style="${opt.sans ? 'normal' : 'italic'}" font-weight="${opt.bold ? 700 : 400}" font-size="${fs}" fill="${COL[c]}">${s}</text>`);
+    }
+    right(p, a, b, s = 10, c = 'k') { const u = mul(unit(sub(a, p)), s), v = mul(unit(sub(b, p)), s); const q = [add(p, u), add(add(p, u), v), add(p, v)]; this.el.push(`<polyline points="${q.map(z => z.x + ',' + z.y).join(' ')}" fill="none" stroke="${COL[c]}" stroke-width="1.2"/>`); }
+    ticks(a, b, n = 1, c = 'k') { const m = mid(a, b), d = unit(sub(b, a)), nn = nrm(d); for (let i = 0; i < n; i++) { const o = add(m, mul(d, (i - (n - 1) / 2) * 4.5)); this.seg(add(o, mul(nn, -5.5)), add(o, mul(nn, 5.5)), c, 1.3); } }
+    svg(wmm) {
+      const pad = 6, x0 = Math.min(...this.xs) - pad, y0 = Math.min(...this.ys) - pad, w = Math.max(...this.xs) + pad - x0, h = Math.max(...this.ys) + pad - y0;
+      return `<svg viewBox="${x0} ${y0} ${w} ${h}" style="width:${wmm}mm;height:${(wmm * h / w).toFixed(1)}mm" xmlns="http://www.w3.org/2000/svg">${this.el.join('')}</svg>`;
+    }
+  }
+
+  const FIGS = {
+    seg() {
+      const f = new Fig(), B = P(30, 170), C = P(330, 170), I = mid(B, C), M = P(180, 70);
+      f.seg(P(180, 18), P(180, 255), 'med', 1.8); f.lab(P(180, 18), '(d)', 22, 10, 'med');
+      f.seg(M, B, 'k', 1.3); f.seg(M, C, 'k', 1.3); f.seg(B, C, 'k', 1.8);
+      f.ticks(B, I, 1); f.ticks(I, C, 1); f.ticks(M, B, 2); f.ticks(M, C, 2); f.right(I, C, M, 11);
+      [B, C, I, M].forEach(p => f.dot(p));
+      f.lab(B, 'B', -14, 6); f.lab(C, 'C', 14, 6); f.lab(I, 'I', -11, 20); f.lab(M, 'M', 15, -6);
+      return f;
+    },
+    seg2() {
+      const f = new Fig(), B = P(40, 200), C = P(250, 200), I = mid(B, C), M = P(145, 40);
+      f.seg(P(145, 15), P(145, 228), 'med', 1.6); f.lab(P(145, 15), '(d)', 20, 12, 'med');
+      f.seg(M, B, 'k', 1.3); f.seg(M, C, 'k', 1.3); f.seg(B, C, 'k', 1.8);
+      f.ticks(B, I, 1); f.ticks(I, C, 1); f.right(I, C, M, 11);
+      [B, C, I, M].forEach(p => f.dot(p));
+      f.lab(B, 'B', -14, 6); f.lab(C, 'C', 14, 6); f.lab(I, 'I', -11, 22); f.lab(M, 'M', -16, -4);
+      f.lab(mid(I, M), '24', 16, 6, 'k', { sans: true, fs: 15 }); f.lab(I, 'BC = 14 cm', 0, 42, 'k', { sans: true, fs: 14 });
+      return f;
+    },
+    circ() {
+      const f = new Fig(), A = P(150, 30), B = P(40, 210), C = P(300, 200), O = circum(A, B, C), R = len(sub(A, O));
+      f.circle(O, R);
+      [[A, B, 1], [B, C, 2], [C, A, 3]].forEach(([p, q, n]) => {
+        const m = mid(p, q), d = unit(sub(O, m)); f.seg(add(m, mul(d, -32)), add(O, mul(d, 38)), 'med', 1.4);
+        f.right(m, q, O, 8, 'med'); f.ticks(p, m, n, 'med'); f.ticks(m, q, n, 'med');
+      });
+      f.poly([A, B, C]); [A, B, C].forEach(p => f.dot(p)); f.dot(O, 'med', 3.2);
+      f.lab(A, 'A', -4, -9); f.lab(B, 'B', -14, 10); f.lab(C, 'C', 14, 10); f.lab(O, 'O', 13, 14, 'med');
+      return f;
+    },
+    centroid() {
+      const f = new Fig(), A = P(120, 25), B = P(30, 210), C = P(300, 200), A1 = mid(B, C), B1 = mid(A, C), C1 = mid(A, B), G = centroid(A, B, C);
+      f.poly([A, B, C]);
+      f.ticks(B, A1, 1); f.ticks(A1, C, 1); f.ticks(A, B1, 2); f.ticks(B1, C, 2); f.ticks(A, C1, 3); f.ticks(C1, B, 3);
+      f.seg(A, A1, 'mdn', 1.7); f.seg(B, B1, 'mdn', 1.7); f.seg(C, C1, 'mdn', 1.7);
+      [A, B, C, A1, B1, C1].forEach(p => f.dot(p)); f.dot(G, 'mdn', 3.4);
+      f.lab(A, 'A', 0, -9); f.lab(B, 'B', -14, 8); f.lab(C, 'C', 14, 8);
+      f.lab(A1, 'A′', 4, 22); f.lab(B1, 'B′', 16, -4); f.lab(C1, 'C′', -18, -2); f.lab(G, 'G', 15, -5, 'mdn');
+      return f;
+    },
+    ortho() {
+      const f = new Fig(), A = P(150, 25), B = P(30, 200), C = P(300, 200), H = ortho(A, B, C);
+      const A1 = foot(A, B, C), B1 = foot(B, A, C), C1 = foot(C, A, B);
+      f.poly([A, B, C]);
+      f.seg(A, A1, 'alt', 1.7); f.seg(B, B1, 'alt', 1.7); f.seg(C, C1, 'alt', 1.7);
+      f.right(A1, C, A, 9, 'alt'); f.right(B1, C, B, 9, 'alt'); f.right(C1, A, C, 9, 'alt');
+      [A, B, C, A1, B1, C1].forEach(p => f.dot(p)); f.dot(H, 'alt', 3.4);
+      f.lab(A, 'A', 0, -9); f.lab(B, 'B', -14, 8); f.lab(C, 'C', 14, 8);
+      f.lab(A1, 'A₁', 2, 22); f.lab(B1, 'B₁', 18, -2); f.lab(C1, 'C₁', -20, 0); f.lab(H, 'H', 15, 2, 'alt');
+      return f;
+    },
+    obtuse() {
+      const f = new Fig(), A = P(30, 200), B = P(290, 200), C = P(110, 140), H = ortho(A, B, C);
+      const A1 = foot(A, B, C), B1 = foot(B, A, C), C1 = foot(C, A, B);
+      f.seg(C, A1, 'g', 1.2, '4 4'); f.seg(C, B1, 'g', 1.2, '4 4');
+      f.poly([A, B, C]);
+      f.seg(A, A1, 'alt', 1.6); f.seg(B, B1, 'alt', 1.6); f.seg(C, C1, 'alt', 1.6);
+      f.seg(A1, H, 'alt', 1.2, '4 4'); f.seg(B1, H, 'alt', 1.2, '4 4'); f.seg(C, H, 'alt', 1.2, '4 4');
+      f.right(A1, B, A, 8, 'alt'); f.right(B1, A, B, 8, 'alt'); f.right(C1, B, C, 8, 'alt');
+      [A, B, C, A1, B1, C1].forEach(p => f.dot(p)); f.dot(H, 'alt', 3.4);
+      f.lab(A, 'A', -12, 12); f.lab(B, 'B', 14, 12); f.lab(C, 'C', 13, 12); f.lab(C1, 'C₁', 0, 22);
+      f.lab(A1, 'A₁', -18, -4); f.lab(B1, 'B₁', 18, -4); f.lab(H, 'H', 15, -2, 'alt');
+      return f;
+    },
+    iso() {
+      const f = new Fig(), A = P(170, 25), B = P(60, 210), C = P(280, 210), M = mid(B, C);
+      f.poly([A, B, C]); f.seg(A, P(170, 240), 'med', 1.2, '5 4'); f.seg(A, M, 'mdn', 2.2);
+      f.ticks(A, B, 2); f.ticks(A, C, 2); f.ticks(B, M, 1); f.ticks(M, C, 1); f.right(M, C, A, 10);
+      [A, B, C, M].forEach(p => f.dot(p));
+      f.lab(A, 'A', 0, -9); f.lab(B, 'B', -14, 8); f.lab(C, 'C', 14, 8); f.lab(M, 'M', 13, 20);
+      return f;
+    },
+    euler() {
+      const f = new Fig(), A = P(95, 30), B = P(30, 220), C = P(330, 220);
+      const O = circum(A, B, C), G = centroid(A, B, C), H = ortho(A, B, C), d = unit(sub(O, H));
+      f.poly([A, B, C]); f.seg(add(H, mul(d, -45)), add(O, mul(d, 45)), 'k', 1.2, '6 4');
+      [A, B, C].forEach(p => f.dot(p)); f.dot(O, 'med', 3.6); f.dot(G, 'mdn', 3.6); f.dot(H, 'alt', 3.6);
+      f.lab(A, 'A', 0, -9); f.lab(B, 'B', -14, 8); f.lab(C, 'C', 14, 8);
+      f.lab(O, 'O', 2, -11, 'med'); f.lab(G, 'G', 2, -11, 'mdn'); f.lab(H, 'H', -14, 0, 'alt');
+      return f;
+    },
+    ident() {
+      const f = new Fig(), A = P(130, 25), B = P(30, 205), C = P(300, 205), D = mid(B, C), E = foot(B, A, C), K = mid(A, B), dk = unit(nrm(sub(B, A)));
+      f.poly([A, B, C]); f.seg(A, D, 'k', 1.5); f.seg(B, E, 'k', 1.5); f.through(K, dk, 40, 70, 'k', 1.5);
+      f.ticks(B, D, 1); f.ticks(D, C, 1); f.ticks(A, K, 2); f.ticks(K, B, 2); f.right(E, C, B, 9); f.right(K, A, add(K, dk), 9);
+      [A, B, C, D, E, K].forEach(p => f.dot(p));
+      f.lab(A, 'A', 0, -9); f.lab(B, 'B', -14, 8); f.lab(C, 'C', 14, 8); f.lab(D, 'D', 0, 22); f.lab(E, 'E', 13, -4);
+      f.lab(add(A, mul(sub(D, A), 0.55)), '(1)', 18, 4, 'k', { sans: true, fs: 13, bold: true });
+      f.lab(add(B, mul(sub(E, B), 0.3)), '(2)', 0, 18, 'k', { sans: true, fs: 13, bold: true });
+      f.lab(add(K, mul(dk, 70)), '(3) (d)', 26, 6, 'k', { sans: true, fs: 13, bold: true });
+      return f;
+    },
+  };
+  document.querySelectorAll('[data-fig]').forEach(el => { el.innerHTML = FIGS[el.dataset.fig]().svg(+el.dataset.w || 60); });
+
+  document.fonts.ready.then(() => { window.__done = true; });
+})();
+</script>
+</body>
+</html>
