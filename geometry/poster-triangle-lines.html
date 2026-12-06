@@ -8,7 +8,7 @@
 <style>
   @page { size: A3; margin: 0; }
   :root { --ink:#1b1f24; --mute:#5b6470; --accent:#8b1a1a; --navy:#16325c;
-          --med:#1f5fbf; --mdn:#1a7f37; --alt:#c0392b; --rule:#e3e6ea; }
+          --med:#8b1a1a; --mdn:#8b1a1a; --alt:#8b1a1a; --rule:#dcdfe3; }
   * { box-sizing:border-box; }
   html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body { margin:0; color:var(--ink); background:#fff; font:11.5pt/1.7 'IBM Plex Sans','Kantumruy Pro','DejaVu Sans',sans-serif; }
@@ -60,6 +60,18 @@
   .warn b { color:var(--accent); }
   footer { margin-top:auto; padding-top:2.5mm; border-top:1px solid var(--rule); display:flex; justify-content:space-between; font-size:10pt; color:var(--mute); }
   footer b { color:var(--navy); }
+
+  /* plain style: one accent colour, no filled boxes or badges */
+  header { border-bottom:1.5px solid var(--ink); }
+  header .school, header .teacher b, footer b { color:var(--ink); }
+  header .school span { color:var(--ink); }
+  .topic .num { width:auto; height:auto; border-radius:0; background:none !important; color:var(--accent); font-size:22pt; }
+  .topic h2 { color:var(--ink) !important; }
+  .pill, .pill.res { background:none !important; color:var(--accent); padding:0; border-radius:0; font-size:11pt; }
+  .col { border-top:1px solid #9aa0a8 !important; }
+  .col h3 { color:var(--ink) !important; }
+  .summary h2 { color:var(--ink); }
+  .warn b { color:var(--ink); }
 </style>
 </head>
 <body>
@@ -181,7 +193,7 @@
   };
   const centroid = (a, b, c) => P((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3);
   const ortho = (a, b, c) => sub(add(add(a, b), c), mul(circum(a, b, c), 2));
-  const COL = { k: '#1b1f24', med: '#1f5fbf', mdn: '#1a7f37', alt: '#c0392b', g: '#9aa3ae' };
+  const COL = { k: '#1b1f24', med: '#8b1a1a', mdn: '#8b1a1a', alt: '#8b1a1a', g: '#9aa3ae' };
 
   class Fig {
     constructor(box) { this.box = box; this.el = []; this.xs = []; this.ys = []; }

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../css/fonts-km.css">
 <style>
   :root { --ink:#1b1f24; --mute:#5b6470; --accent:#8b1a1a; --navy:#16325c;
-          --med:#1f5fbf; --mdn:#1a7f37; --alt:#c0392b; --line:#d5d9df; --soft:#f5f6f8; }
+          --med:#8b1a1a; --mdn:#8b1a1a; --alt:#8b1a1a; --line:#d5d9df; --soft:#f5f6f8; }
   * { box-sizing:border-box; }
   html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body { margin:0; color:var(--ink); font:10.5pt/1.75 'IBM Plex Sans','Kantumruy Pro','DejaVu Sans',sans-serif; background:#fff; }
@@ -74,6 +74,25 @@
   body[data-doc="lesson"] .only-ex, body[data-doc="lesson"] .only-ws, body[data-doc="lesson"] .only-ans { display:none; }
   body[data-doc="worksheet"] .only-lesson, body[data-doc="worksheet"] .only-ans, body[data-doc="worksheet"] .sol { display:none; }
   body[data-doc="answers"] .only-lesson, body[data-doc="answers"] .only-ws, body[data-doc="answers"] .space { display:none; }
+
+  /* plain style: one accent colour, no filled boxes or badges */
+  .run { border-bottom:1px solid var(--ink); }
+  .run b, .run .who b { color:var(--ink); }
+  .banner { border:0; background:none; padding:0 0 3mm; border-bottom:1px solid var(--ink); border-radius:0; }
+  .banner .school, .banner .school span, .banner .sub { color:var(--ink); }
+  .banner .meta { border-top:0; }
+  h2 { background:none; color:var(--accent); padding:0 0 .5mm; border-radius:0; border-bottom:1px solid #c4c8ce; }
+  h3 { color:var(--ink); }
+  .box, .def, .thm, .tip { border:0; background:none; padding:0; border-radius:0; }
+  .box > .tag, .def > .tag, .thm > .tag, .tip > .tag { background:none; color:var(--accent); padding:0; border-radius:0; font-size:10.5pt; }
+  .c-med, .c-mdn, .c-alt { color:var(--ink); }
+  .yes { color:var(--ink); }
+  table.t th { background:none; color:var(--ink); }
+  .ex > .q > .n { background:none; color:var(--accent); padding:0; font-size:10.5pt; min-width:6mm; }
+  .sol { background:none; border-left:1px solid #b9c0ca; border-radius:0; }
+  .sol::before { color:var(--ink); }
+  .ans { color:var(--accent); }
+  .tf { border:0; padding:0; }
 </style>
 </head>
 <body data-doc="lesson">
@@ -112,7 +131,6 @@
     <li>ប្រើលក្ខណៈទាំងនេះ ដើម្បីគណនាប្រវែង ក្រឡាផ្ទៃ និងកូអរដោនេ។</li>
     <li>បែងចែកបន្ទាត់ទាំងបីប្រភេទ មិនឲ្យច្រឡំគ្នា។</li>
   </ul>
-  <p style="font-size:9.5pt;color:var(--mute)">ពណ៌ក្នុងរូប៖ <span class="sw" style="color:var(--med)"></span>មេដ្យាទ័រ &nbsp; <span class="sw" style="color:var(--mdn)"></span>មេដ្យាន &nbsp; <span class="sw" style="color:var(--alt)"></span>កម្ពស់</p>
 </div>
 
 <h2>១. មេដ្យាទ័រនៃអង្កត់</h2>
@@ -221,9 +239,9 @@
 <h2>៥. សង្ខេប និងប្រៀបធៀប</h2>
 <table class="t">
   <tr><th>បន្ទាត់</th><th>កាត់តាមកំពូល?</th><th>កាត់តាមចំណុចកណ្ដាលជ្រុង?</th><th>កែងនឹងជ្រុង?</th><th>ចំណុចប្រសព្វ</th><th>ទីតាំង</th></tr>
-  <tr><td><span class="sw" style="color:var(--med)"></span><b>មេដ្យាទ័រ</b></td><td class="c no">មិនចាំបាច់</td><td class="c yes">✓</td><td class="c yes">✓</td><td>ផ្ចិតរង្វង់ចារឹកក្រៅ <b class="m">O</b><br><span class="m">OA = OB = OC</span></td><td>ក្នុង / លើអ៊ីប៉ូតេនុស / ក្រៅ</td></tr>
-  <tr><td><span class="sw" style="color:var(--mdn)"></span><b>មេដ្យាន</b></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">មិនចាំបាច់</td><td>ទីប្រជុំទម្ងន់ <b class="m">G</b><br><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span>AA′</span></td><td>ខាងក្នុងជានិច្ច</td></tr>
-  <tr><td><span class="sw" style="color:var(--alt)"></span><b>កម្ពស់</b></td><td class="c yes">✓</td><td class="c no">មិនចាំបាច់</td><td class="c yes">✓</td><td>អរតូសង់ <b class="m">H</b></td><td>ក្នុង / កំពូលមុំកែង / ក្រៅ</td></tr>
+  <tr><td><b>មេដ្យាទ័រ</b></td><td class="c no">មិនចាំបាច់</td><td class="c yes">✓</td><td class="c yes">✓</td><td>ផ្ចិតរង្វង់ចារឹកក្រៅ <b class="m">O</b><br><span class="m">OA = OB = OC</span></td><td>ក្នុង / លើអ៊ីប៉ូតេនុស / ក្រៅ</td></tr>
+  <tr><td><b>មេដ្យាន</b></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">មិនចាំបាច់</td><td>ទីប្រជុំទម្ងន់ <b class="m">G</b><br><span class="m">AG = <span class="fr"><span>2</span><span>3</span></span>AA′</span></td><td>ខាងក្នុងជានិច្ច</td></tr>
+  <tr><td><b>កម្ពស់</b></td><td class="c yes">✓</td><td class="c no">មិនចាំបាច់</td><td class="c yes">✓</td><td>អរតូសង់ <b class="m">H</b></td><td>ក្នុង / កំពូលមុំកែង / ក្រៅ</td></tr>
 </table>
 <div class="box tip"><span class="tag">វិធីចាំងាយៗ</span>
   <p><span class="c-med">មេដ្យាទ័រ</span> = ចំណុចកណ្ដាល + កែង &nbsp;·&nbsp; <span class="c-mdn">មេដ្យាន</span> = កំពូល + ចំណុចកណ្ដាល &nbsp;·&nbsp; <span class="c-alt">កម្ពស់</span> = កំពូល + កែង</p>
@@ -501,7 +519,7 @@
   };
   const centroid = (a, b, c) => P((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3);
   const ortho = (a, b, c) => { const o = circum(a, b, c); return sub(add(add(a, b), c), mul(o, 2)); };
-  const COL = { k: '#1b1f24', med: '#1f5fbf', mdn: '#1a7f37', alt: '#c0392b', g: '#8a93a0' };
+  const COL = { k: '#1b1f24', med: '#8b1a1a', mdn: '#8b1a1a', alt: '#8b1a1a', g: '#8a93a0' };
 
   class Fig {
     constructor() { this.el = []; this.xs = []; this.ys = []; }
