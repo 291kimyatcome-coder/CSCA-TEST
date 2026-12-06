@@ -103,6 +103,11 @@
   body[data-doc="answers"] .ex > .q, body[data-doc="lesson"] .ex > .q { break-after:avoid; }
   .sol > p { break-inside:avoid; }
   .sol .hd { break-after:avoid; }
+  .m .rt { white-space:nowrap; }
+  .m .rc { border-top:.075em solid currentColor; padding:0 .06em 0 .04em; margin-left:-.04em; }
+  .m sup.pw { font-size:.68em; line-height:0; vertical-align:.5em; margin-left:.02em; }
+  .m sup.pw.pi { margin-left:.12em; }
+  .m .pr { margin-left:.08em; }
 </style>
 </head>
 <body data-doc="lesson">
@@ -634,17 +639,22 @@
   document.querySelectorAll('.doc-name').forEach(e => e.textContent = NAMES[doc]);
   document.querySelector('.doc-kind').innerHTML = 'ឯកសារ៖ <b>' + NAMES[doc] + '</b>';
 
-  // ---------- italic point names in math ----------
+  // math type: italic point names, square roots with a bar, spaced powers and primes
+  const MATH_RE = /[A-Z]+|(?<![a-zA-Zក-៿])[a-z](?![a-zA-Z])/g;
+  const mathHTML = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(MATH_RE, s => (s === 'cm' ? s : '<i>' + s + '</i>'))
+    .replace(/√\(([^()]*)\)/g, '<span class="rt">√<span class="rc">$1</span></span>')
+    .replace(/√(\d+)/g, '<span class="rt">√<span class="rc">$1</span></span>')
+    .replace(/<\/i>([²³])/g, (m, c) => '</i><sup class="pw pi">' + (c === '²' ? 2 : 3) + '</sup>')
+    .replace(/²/g, '<sup class="pw">2</sup>').replace(/³/g, '<sup class="pw">3</sup>')
+    .replace(/′/g, '<span class="pr">′</span>');
   document.querySelectorAll('.m').forEach(root => {
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach(n => {
-      if (n.parentElement.closest('.fr > span:last-child') && /[ក-៿]/.test(n.textContent)) return;
-      const re = /[A-Z]+|(?<![a-zA-Zក-៿])[a-z](?![a-zA-Z])/g;
-      if (!re.test(n.textContent)) return;
+      if (!/[A-Za-z√²³′]/.test(n.textContent)) return;
       const span = document.createElement('span');
-      span.innerHTML = n.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/[A-Z]+|(?<![a-zA-Zក-៿])[a-z](?![a-zA-Z])/g, s => (s === 'cm' ? s : '<i>' + s + '</i>'));
+      span.innerHTML = mathHTML(n.textContent);
       n.replaceWith(...span.childNodes);
     });
   });
