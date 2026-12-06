@@ -10,7 +10,7 @@
           --med:#8b1a1a; --mdn:#8b1a1a; --alt:#8b1a1a; --line:#d5d9df; --soft:#f5f6f8; }
   * { box-sizing:border-box; }
   html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  body { margin:0; color:var(--ink); font:10.5pt/1.75 'IBM Plex Sans','Kantumruy Pro','DejaVu Sans',sans-serif; background:#fff; }
+  body { margin:0; color:var(--ink); font:10.5pt/1.75 'Times New Roman','Liberation Serif','Kantumruy Pro','DejaVu Serif','DejaVu Sans',serif; background:#fff; }
   @media screen { body { background:#e9ebee; } .sheet { max-width:210mm; margin:12px auto; background:#fff; padding:12mm 13mm; box-shadow:0 1px 4px rgba(0,0,0,.15);} }
   table.frame { width:100%; border-collapse:collapse; }
   table.frame > thead td { padding:0 0 3mm; }
@@ -45,7 +45,7 @@
   figure { margin:0; text-align:center; flex:none; }
   figure svg { display:block; margin:0 auto; }
   figcaption { font-size:8.5pt; color:var(--mute); line-height:1.4; }
-  .m { font-family:'DejaVu Serif','Cambria','Times New Roman','Kantumruy Pro',serif; font-size:.96em; white-space:nowrap; }
+  .m { font-family:'Times New Roman','Liberation Serif','DejaVu Serif','Kantumruy Pro','DejaVu Sans',serif; font-size:.96em; white-space:nowrap; }
   .m i { font-style:italic; }
   .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.82em; line-height:1.15; margin:0 .1em; }
   .fr > span:first-child { border-bottom:1px solid currentColor; padding:0 .15em; }
@@ -95,7 +95,7 @@
   .tf { border:0; padding:0; }
   .sol .ln { display:flex; align-items:baseline; gap:4mm; margin:.4mm 0; }
   .sol .ln > .m { flex:none; min-width:62mm; }
-  .sol .r { color:var(--mute); font-size:9pt; font-family:'IBM Plex Sans','Kantumruy Pro',sans-serif; font-style:normal; font-weight:400; }
+  .sol .r { color:var(--mute); font-size:9pt; font-family:'Times New Roman','Liberation Serif','Kantumruy Pro','DejaVu Serif','DejaVu Sans',serif; font-style:normal; font-weight:400; }
   .sol .tx { margin:.4mm 0; }
   .sol .hd { font-weight:700; margin:1.8mm 0 .3mm; }
   .sol .hd:first-of-type { margin-top:.3mm; }
@@ -686,7 +686,7 @@
     lab(p, s, dx, dy, c = 'k', opt = {}) {
       const q = P(p.x + dx, p.y + dy), fs = opt.fs || 17;
       this.t(P(q.x - fs * 0.6 * s.length / 2 - 2, q.y - fs * 0.8), P(q.x + fs * 0.6 * s.length / 2 + 2, q.y + fs * 0.35));
-      const fam = opt.sans ? "'IBM Plex Sans','Kantumruy Pro',sans-serif" : "'DejaVu Serif','Times New Roman',serif";
+      const fam = opt.sans ? "'Times New Roman','Liberation Serif','Kantumruy Pro','DejaVu Serif','DejaVu Sans',serif" : "'Times New Roman','Liberation Serif','DejaVu Serif','DejaVu Sans',serif";
       this.el.push(`<text x="${q.x}" y="${q.y}" text-anchor="middle" font-family="${fam}" font-style="${opt.sans ? 'normal' : 'italic'}" font-weight="${opt.bold ? 700 : 400}" font-size="${fs}" fill="${COL[c]}">${s}</text>`);
     }
     right(p, a, b, s = 10, c = 'k') { const u = mul(unit(sub(a, p)), s), v = mul(unit(sub(b, p)), s); const q = [add(p, u), add(add(p, u), v), add(p, v)]; this.el.push(`<polyline points="${q.map(z => z.x + ',' + z.y).join(' ')}" fill="none" stroke="${COL[c]}" stroke-width="1.2"/>`); }

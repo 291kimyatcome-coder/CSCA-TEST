@@ -35,7 +35,7 @@ const DOCS = [
       printBackground: true,
       displayHeaderFooter: true,
       headerTemplate: '<span></span>',
-      footerTemplate: '<div style="font-size:8px;width:100%;text-align:center;color:#666;font-family:sans-serif">Science Master Academic · <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+      footerTemplate: '<div style="font-size:8px;width:100%;text-align:center;color:#666;font-family:Times New Roman,Liberation Serif,serif">Science Master Academic · <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
       margin: { top: '11mm', bottom: '14mm', left: '13mm', right: '13mm' },
     });
     console.log('wrote', 'geometry/' + file, Math.round(fs.statSync(path.join(DIR, file)).size / 1024) + ' KB');

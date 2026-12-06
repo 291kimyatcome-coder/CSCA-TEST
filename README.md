@@ -83,4 +83,6 @@ node tools/build-pdfs.js         # regenerate pdf/ (needs mathjax@3 and Playwrig
 python3 tools/build-standalone.py   # regenerate CSCA-Math.html (needs mathjax@3)
 ```
 
+The geometry handouts use Times New Roman for Latin text and math (Liberation Serif, its metric-compatible free clone, when Times New Roman is not installed) and Kantumruy Pro for Khmer.
+
 Fonts (IBM Plex Sans, IBM Plex Sans Condensed, IBM Plex Mono; SIL Open Font License) are embedded in `css/fonts.css`.

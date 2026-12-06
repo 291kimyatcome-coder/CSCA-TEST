@@ -11,7 +11,7 @@
           --med:#8b1a1a; --mdn:#8b1a1a; --alt:#8b1a1a; --rule:#dcdfe3; }
   * { box-sizing:border-box; }
   html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  body { margin:0; color:var(--ink); background:#fff; font:11.5pt/1.7 'IBM Plex Sans','Kantumruy Pro','DejaVu Sans',sans-serif; }
+  body { margin:0; color:var(--ink); background:#fff; font:11.5pt/1.7 'Times New Roman','Liberation Serif','Kantumruy Pro','DejaVu Serif','DejaVu Sans',serif; }
   .poster { width:297mm; height:420mm; padding:12mm 14mm 9mm; display:flex; flex-direction:column; overflow:hidden; }
 
   header { display:flex; justify-content:space-between; align-items:flex-end; padding-bottom:4mm; border-bottom:3px solid var(--accent); }
@@ -39,7 +39,7 @@
   .t-mdn .num, .t-mdn .pill { background:var(--mdn); } .t-mdn h2 { color:var(--mdn); }
   .t-alt .num, .t-alt .pill { background:var(--alt); } .t-alt h2 { color:var(--alt); }
   .pill.res { background:var(--ink) !important; }
-  .m { font-family:'DejaVu Serif','Cambria','Times New Roman','Kantumruy Pro',serif; font-size:.96em; white-space:nowrap; }
+  .m { font-family:'Times New Roman','Liberation Serif','DejaVu Serif','Kantumruy Pro','DejaVu Sans',serif; font-size:.96em; white-space:nowrap; }
   .m i { font-style:italic; }
   .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:.8em; line-height:1.15; margin:0 .1em; }
   .fr > span:first-child { border-bottom:1px solid currentColor; padding:0 .15em; }
@@ -217,7 +217,7 @@
     lab(p, s, dx, dy, c = 'k', opt = {}) {
       const q = P(p.x + dx, p.y + dy), fs = opt.fs || 19;
       this.t(P(q.x - fs * 0.32 * s.length - 2, q.y - fs * 0.8), P(q.x + fs * 0.32 * s.length + 2, q.y + fs * 0.35));
-      const fam = opt.sans ? "'IBM Plex Sans','Kantumruy Pro',sans-serif" : "'DejaVu Serif','Times New Roman',serif";
+      const fam = opt.sans ? "'Times New Roman','Liberation Serif','Kantumruy Pro','DejaVu Serif','DejaVu Sans',serif" : "'Times New Roman','Liberation Serif','DejaVu Serif','DejaVu Sans',serif";
       this.el.push(`<text x="${q.x}" y="${q.y}" text-anchor="middle" font-family="${fam}" font-style="${opt.sans ? 'normal' : 'italic'}" font-weight="${opt.bold ? 700 : 400}" font-size="${fs}" fill="${COL[c]}">${s}</text>`);
     }
     right(p, a, b, s = 10, c = 'k') { const u = mul(unit(sub(a, p)), s), v = mul(unit(sub(b, p)), s); const q = [add(p, u), add(add(p, u), v), add(p, v)]; this.el.push(`<polyline points="${q.map(z => z.x + ',' + z.y).join(' ')}" fill="none" stroke="${COL[c]}" stroke-width="1.4"/>`); }
