@@ -659,6 +659,18 @@
     });
   });
 
+  // point names and variables outside formulas (reasons, captions, headings) in italic too
+  const TXT_RE = /(?<![A-Za-z])[A-Z]{1,3}(?![A-Za-z])|(?<![A-Za-zក-៿])[a-z](?![A-Za-z])/g;
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => (n.parentElement.closest('.m, i, script, style, svg, title') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+  const tnodes = []; while (tw.nextNode()) tnodes.push(tw.currentNode);
+  tnodes.forEach(n => {
+    if (!n.textContent.match(TXT_RE)) return;
+    const span = document.createElement('span');
+    span.innerHTML = n.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(TXT_RE, s => '<i>' + s + '</i>');
+    n.replaceWith(...span.childNodes);
+  });
+
   // ---------- geometry ----------
   const P = (x, y) => ({ x, y });
   const add = (a, b) => P(a.x + b.x, a.y + b.y), sub = (a, b) => P(a.x - b.x, a.y - b.y);
@@ -687,7 +699,7 @@
       const q = P(p.x + dx, p.y + dy), fs = opt.fs || 17;
       this.t(P(q.x - fs * 0.6 * s.length / 2 - 2, q.y - fs * 0.8), P(q.x + fs * 0.6 * s.length / 2 + 2, q.y + fs * 0.35));
       const fam = opt.sans ? "'Times New Roman','Liberation Serif','Kantumruy Pro','DejaVu Serif','DejaVu Sans',serif" : "'Times New Roman','Liberation Serif','DejaVu Serif','DejaVu Sans',serif";
-      this.el.push(`<text x="${q.x}" y="${q.y}" text-anchor="middle" font-family="${fam}" font-style="${opt.sans ? 'normal' : 'italic'}" font-weight="${opt.bold ? 700 : 400}" font-size="${fs}" fill="${COL[c]}">${s}</text>`);
+      this.el.push(`<text x="${q.x}" y="${q.y}" text-anchor="middle" font-family="${fam}" font-style="${opt.sans ? 'normal' : 'italic'}" font-weight="${opt.bold ? 700 : 400}" font-size="${fs}" fill="${COL[c]}">${opt.sans ? s.replace(/(?<![A-Za-z])[A-Z]{1,3}(?![A-Za-z])|(?<![A-Za-z])[a-z](?![A-Za-z])/g, v => (v === 'cm' ? v : '<tspan font-style="italic">' + v + '</tspan>')) : s}</text>`);
     }
     right(p, a, b, s = 10, c = 'k') { const u = mul(unit(sub(a, p)), s), v = mul(unit(sub(b, p)), s); const q = [add(p, u), add(add(p, u), v), add(p, v)]; this.el.push(`<polyline points="${q.map(z => z.x + ',' + z.y).join(' ')}" fill="none" stroke="${COL[c]}" stroke-width="1.2"/>`); }
     ticks(a, b, n = 1, c = 'k') { const m = mid(a, b), d = unit(sub(b, a)), nn = nrm(d); for (let i = 0; i < n; i++) { const o = add(m, mul(d, (i - (n - 1) / 2) * 4.5)); this.seg(add(o, mul(nn, -5.5)), add(o, mul(nn, 5.5)), c, 1.3); } }
