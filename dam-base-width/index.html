@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Dam Base Width</title>
+<meta name="claude:search" content="Worked solution and live calculator for the base width of a concrete gravity dam 100 m high with a 5 m crest, loaded by water pressure, a ship impact force and uplift. A to-scale cross-section updates as you change height, crest width, concrete density, ship force and safety factor, followed by a step-by-step moment calculation about the toe and design checks. Resembles a civil engineering calculation sheet or hydraulic structures homework solution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Khmer:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear engineering calculation sheet, calm and exact
+   IDEA: the dam cross-section drawing from a design office, redrawn cleanly from the whiteboard
+   PICTURE: a to-scale section with water pressure, ship force, weights and uplift, redrawn as B changes
+   COLOUR and TYPE: deep reservoir blue band, concrete grey, uplift red as on the board; Archivo + Source Sans 3
+   LAYOUT: result and drawing first, inputs beside, then numbered steps, checks and design advice */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e1419);--ink:light-dark(#14202b,#e6edf3);--mute:light-dark(#566573,#9aabba);
+ --line:light-dark(#d5dbe1,#2a3640);--panel:light-dark(#f3f5f7,#151e26);
+ --deep:light-dark(#0b3954,#0a2638);--water:light-dark(#cfe6f5,#123a55);--wline:light-dark(#2f7fb8,#6cb4e6);
+ --conc:light-dark(#c9c5bd,#5d5952);--conc2:light-dark(#b3aea4,#4a4741);--red:light-dark(#c8243a,#ff6b7d);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--deep);color:#fff;padding-bottom:28px}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px}
+h3{font-size:18px;margin:0 0 6px}
+.km{font-family:"Noto Sans Khmer",sans-serif;opacity:.85;margin:8px 0 0}
+.lede{max-width:68ch;margin:12px 0 0;opacity:.92}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+figure{margin:0}
+.fig svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.res{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(40px,6vw,60px);line-height:1;white-space:nowrap}
+.res small{font-size:.45em;font-weight:500;color:var(--mute)}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 16px}
+label{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+input[type=number]{font:16px "Source Sans 3",sans-serif;width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right}
+input:focus-visible,button:focus-visible{outline:3px solid var(--wline);outline-offset:2px}
+.chk{grid-template-columns:auto minmax(0,1fr);justify-content:start}
+.chk input{width:22px;height:22px;accent-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:18px;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+ol.steps>li::before{content:counter(s);font:700 20px Archivo,sans-serif;width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center}
+.eq{background:var(--panel);border-left:3px solid var(--wline);padding:10px 14px;margin:8px 0;border-radius:0 8px 8px 0;overflow-x:auto;white-space:nowrap;font-size:16px}
+.eq.key{border-left-color:var(--red);font-weight:600}
+p{margin:6px 0;max-width:72ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:Archivo,sans-serif;font-weight:500;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:600}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.note{color:var(--mute);font-size:14px}
+svg .t{fill:var(--ink);font:13px "Source Sans 3",sans-serif}
+svg .tb{fill:var(--ink);font:600 14px Archivo,sans-serif}
+svg .tr{fill:var(--red);font:600 14px Archivo,sans-serif}
+svg .tw{fill:var(--wline);font:600 14px Archivo,sans-serif}
+svg .ln{stroke:var(--ink);fill:none}
+svg .wl{stroke:var(--wline);fill:none}
+svg .rl{stroke:var(--red);fill:none}
+@media(max-width:860px){.top,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}ol.steps>li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <h1 id="title">Concrete gravity dam: base width B ≈ 55.9 m</h1>
+ <p class="km">គណនាទទឹងបាតក្រោមនៃទំនប់ B ដើម្បីកុំឱ្យទំនប់ផ្ងួលជុំវិញចំណុច N</p>
+ <p class="lede">A dam 100 m high with a 5 m crest holds a full reservoir and takes a ship impact of 50 kN/m. The foundation is permeable, so water pushes up under the base. Taking moments about the toe N, where the soil test says failure starts, gives the smallest base width that stops the dam tipping over.</p>
+</div></header>
+
+<section class="band"><div class="wrap top">
+ <figure class="fig">
+  <svg id="sec" viewBox="0 0 820 600" role="img" aria-label="To-scale cross-section of the dam showing water pressure, ship force, the two weights, the uplift triangle and the toe N about which it would overturn"></svg>
+  <figcaption id="cap">Cross-section drawn to scale. Blue: water pressure on the upstream face. Red: uplift under the base, full head at the heel M, zero at the toe N.</figcaption>
+ </figure>
+ <div class="panel">
+  <div class="res" id="big">55.9 <small>m</small></div>
+  <p class="sub" id="bigsub">Minimum base width B, overturning about N, factor of safety 1.0</p>
+  <form id="f" autocomplete="off">
+   <label for="H">Dam and water height H (m)<input id="H" type="number" step="1" min="1" value="100"></label>
+   <label for="b">Crest width b (m)<input id="b" type="number" step="0.5" min="0" value="5"></label>
+   <label for="rc">Concrete relative density<input id="rc" type="number" step="0.05" min="1" value="2.4"></label>
+   <label for="Fs">Ship force F (kN/m)<input id="Fs" type="number" step="5" min="0" value="50"></label>
+   <label for="FS">Factor of safety on overturning<input id="FS" type="number" step="0.1" min="1" value="1"></label>
+   <label class="chk" for="up"><input id="up" type="checkbox" checked>Uplift under the base (permeable soil)</label>
+  </form>
+  <div class="btns"><button type="button" id="reset">Back to the exercise values</button><button type="button" id="fs15">Use design factor 1.5</button></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Step-by-step solution</h2>
+ <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap grid2">
+ <div>
+  <h2>Check at the answer</h2>
+  <table class="stack" id="chk"></table>
+ </div>
+ <div>
+  <h2>From exam answer to real design</h2>
+  <p>B ≈ 55.9 m is the point where the dam is just on the edge of tipping. The resultant force then passes through the toe N, so the soil there would be crushed. A real design needs more width:</p>
+  <table class="stack" id="des"></table>
+  <p class="note">Sliding and soil bearing also need checking, but the exercise gives no friction coefficient or allowable soil pressure.</p>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Assumptions read from the notes and the board</h2>
+ <ul>
+  <li>Water stands level with the crest, so the water depth equals H = 100 m. No water on the downstream side.</li>
+  <li>The ship force F = 50 kN/m acts horizontally at the water surface, 100 m above the base.</li>
+  <li>Upstream face vertical, downstream face a straight slope from the crest edge to the toe N, as drawn.</li>
+  <li>Uplift varies linearly from ρ<sub>w</sub>gH at the heel M to zero at the toe N (the red triangle).</li>
+  <li>g = 9.81 m/s², ρ<sub>w</sub> = 1000 kg/m³, ρ<sub>concrete</sub> = 2.4 × 1000 = 2400 kg/m³.</li>
+  <li>Everything is worked per 1 m of dam length. The 1 km length multiplies every force and moment by 1000 and cancels, so B does not depend on it.</li>
+ </ul>
+ <p class="note">If your teacher meant the soil does <em>not</em> let water through (no uplift), untick the uplift box: B drops to about 43.4 m.</p>
+</div></section>
+
+<script>
+{
+const g=9.81,rw=1000,$=id=>document.getElementById(id);
+const ids=['H','b','rc','Fs','FS'];
+const f1=(x,d=2)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const read=()=>{const o={};for(const k of ids){const v=parseFloat($(k).value);o[k]=isFinite(v)?v:0}o.H=Math.max(o.H,1);o.b=Math.max(o.b,0);o.rc=Math.max(o.rc,1);o.FS=Math.max(o.FS,1);o.Fs=Math.max(o.Fs,0);o.up=$('up').checked;return o};
+/* all forces in MN per metre, moments in MN·m per metre */
+function loads(p){const W1=p.rc*rw*g*p.b*p.H/1e6,k2=p.rc*rw*g*p.H/2/1e6,FH=rw*g*p.H*p.H/2/1e6,MH=FH*p.H/3,Ms=p.Fs/1000*p.H,u=p.up?rw*g*p.H/2/1e6:0;return{W1,k2,FH,MH,Ms,u}}
+function at(p,B){const L=loads(p),W2=L.k2*(B-p.b),U=L.u*B,MR=L.W1*(B-p.b/2)+W2*2*(B-p.b)/3,MU=U*2*B/3,MO=L.MH+L.Ms+MU,V=L.W1+W2-U;return{...L,W2,U,MR,MU,MO,V,x:(MR-MO)/V}}
+function solveOT(p,FS){const L=loads(p),a=L.k2*2/3-FS*L.u*2/3,c=L.W1-4*p.b*L.k2/3,d=-L.W1*p.b/2+2/3*L.k2*p.b*p.b-FS*(L.MH+L.Ms);if(a<=0)return{a,c,d,B:NaN};return{a,c,d,B:(-c+Math.sqrt(c*c-4*a*d))/(2*a)}}
+function bis(fn,lo,hi){if(fn(hi)<0)return NaN;for(let i=0;i<200;i++){const m=(lo+hi)/2;fn(m)>0?hi=m:lo=m}return(lo+hi)/2}
+const solveMid=p=>bis(B=>{const r=at(p,B);return r.MR-r.MO-r.V*B/3},p.b+1e-6,5000);
+function arrow(x1,y1,x2,y2,cls,w){const a=Math.atan2(y2-y1,x2-x1),h=w>2?12:8,s=w>2?6:4;const p1=[x2-h*Math.cos(a)+s*Math.sin(a),y2-h*Math.sin(a)-s*Math.cos(a)],p2=[x2-h*Math.cos(a)-s*Math.sin(a),y2-h*Math.sin(a)+s*Math.cos(a)];const col=cls==='wl'?'var(--wline)':cls==='rl'?'var(--red)':'var(--ink)';return`<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2-(h-2)*Math.cos(a)}" y2="${y2-(h-2)*Math.sin(a)}" stroke-width="${w}"/><polygon points="${x2},${y2} ${p1} ${p2}" style="fill:${col}"/>`}
+function draw(p,B){
+ const svg=$('sec');if(!isFinite(B)){svg.innerHTML='<text class="tb" x="410" y="300" text-anchor="middle">No finite width satisfies this factor of safety</text>';return}
+ const gy=370,s=Math.min(290/p.H,470/B),x0=250,top=gy-p.H*s,xb=x0+p.b*s,xN=x0+B*s,r=at(p,B);
+ const pw=Math.min(170,x0-70),uh=p.up?110:0;let o=`<defs><pattern id="hat" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" style="stroke:var(--mute)" stroke-width="1.2"/></pattern></defs>`;
+ o+=`<rect x="20" y="${top}" width="${x0-20}" height="${gy-top}" style="fill:var(--water)"/>`;
+ o+=`<path d="M20 ${top} q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 L${x0} ${top}" class="wl" stroke-width="2"/>`;
+ o+=`<polygon points="${x0},${top} ${x0},${gy} ${x0-pw},${gy}" style="fill:var(--wline);fill-opacity:.18;stroke:var(--wline)" stroke-width="1.5"/>`;
+ for(let i=1;i<=6;i++){const y=top+(gy-top)*i/6.4,w=pw*(y-top)/(gy-top);o+=arrow(x0-w,y,x0-2,y,'wl',1.4)}
+ o+=`<rect x="0" y="${gy}" width="820" height="16" fill="url(#hat)"/>`;
+ o+=`<polygon points="${x0},${top} ${xb},${top} ${xN},${gy} ${x0},${gy}" style="fill:var(--conc);stroke:var(--ink)" stroke-width="2"/>`;
+ o+=`<line x1="${xb}" y1="${top}" x2="${xb}" y2="${gy}" class="ln" stroke-dasharray="5 5" stroke-width="1"/>`;
+ if(p.up){o+=`<polygon points="${x0},${gy+16} ${x0},${gy+16+uh} ${xN},${gy+16}" style="fill:var(--red);fill-opacity:.12;stroke:var(--red)" stroke-width="1.5"/>`;
+  for(let i=1;i<8;i++){const x=x0+(xN-x0)*i/8,h=uh*(1-i/8);if(h>14)o+=arrow(x,gy+16+h,x,gy+18,'rl',1.2)}
+  const xu=x0+(xN-x0)/3;o+=arrow(xu,gy+16+uh+8,xu,gy+18,'rl',3.5);o+=`<text class="tr" x="${xu+10}" y="${gy+16+uh*0.72}">U = ${f1(r.U)} MN</text>`}
+ const yH=gy-(gy-top)/3;o+=arrow(x0-pw-60,yH,x0-2,yH,'ln',3.5);o+=`<text class="tb" x="${x0-pw-60}" y="${yH-10}">F<tspan font-size="11" dy="4">H</tspan><tspan dy="-4"> = ${f1(r.FH)} MN</tspan></text>`;
+ o+=`<text class="t" x="${x0-pw-60}" y="${yH+20}">at H/3 = ${f1(p.H/3,1)} m</text>`;
+ if(p.Fs>0){o+=arrow(x0-130,top-22,x0-2,top-2,'ln',2.5);o+=`<text class="tb" x="${x0-190}" y="${top-30}">Ship F = ${f1(p.Fs,0)} kN/m</text>`}
+ const c1=x0+p.b*s/2,c2=x0+(2*p.b+B)/3*s;o+=arrow(c1,gy-(gy-top)*0.62,c1,gy-(gy-top)*0.34,'ln',3);o+=`<text class="tb" x="${c1+8}" y="${gy-(gy-top)*0.6}">W₁</text>`;
+ o+=arrow(c2,gy-(gy-top)*0.46,c2,gy-(gy-top)*0.16,'ln',3);o+=`<text class="tb" x="${c2+8}" y="${gy-(gy-top)*0.42}">W₂</text>`;
+ o+=`<circle cx="${xN}" cy="${gy}" r="6" style="fill:var(--red)"/><text class="tr" x="${xN+10}" y="${gy-10}">N (toe, pivot)</text>`;
+ o+=`<text class="tb" x="${x0-8}" y="${gy-8}" text-anchor="end">M</text>`;
+ o+=`<line x1="${x0}" y1="${top-50}" x2="${xb}" y2="${top-50}" class="ln"/><line x1="${x0}" y1="${top-56}" x2="${x0}" y2="${top-44}" class="ln"/><line x1="${xb}" y1="${top-56}" x2="${xb}" y2="${top-44}" class="ln"/><text class="t" x="${xb+8}" y="${top-46}">b = ${f1(p.b,1)} m</text>`;
+ const xd=Math.min(xN+60,790);o+=`<line x1="${xd}" y1="${top}" x2="${xd}" y2="${gy}" class="ln"/><line x1="${xd-6}" y1="${top}" x2="${xd+6}" y2="${top}" class="ln"/><line x1="${xd-6}" y1="${gy}" x2="${xd+6}" y2="${gy}" class="ln"/><text class="t" x="${xd-8}" y="${(top+gy)/2}" text-anchor="end">H = ${f1(p.H,0)} m</text>`;
+ const yd=gy+16+uh+40;o+=`<line x1="${x0}" y1="${yd}" x2="${xN}" y2="${yd}" class="ln" stroke-width="1.5"/><line x1="${x0}" y1="${yd-7}" x2="${x0}" y2="${yd+7}" class="ln"/><line x1="${xN}" y1="${yd-7}" x2="${xN}" y2="${yd+7}" class="ln"/><text class="tb" x="${(x0+xN)/2}" y="${yd+24}" text-anchor="middle">B = ${f1(B,1)} m</text>`;
+ svg.setAttribute('viewBox',`0 ${Math.min(0,top-80)} 820 ${Math.max(600,yd+40-Math.min(0,top-80))}`);svg.innerHTML=o}
+function render(){
+ const p=read(),S=solveOT(p,p.FS),B=S.B,r=isFinite(B)?at(p,B):null;
+ $('big').innerHTML=isFinite(B)?`${f1(B,1)} <small>m</small>`:'—';
+ $('bigsub').textContent=`Minimum base width B, overturning about N, factor of safety ${f1(p.FS,1)}${p.up?'':', no uplift'}`;
+ $('title').textContent=`Concrete gravity dam: base width B ≈ ${isFinite(B)?f1(B,1):'—'} m`;
+ draw(p,B);
+ const L=loads(p),FSt=p.FS===1?'':`${f1(p.FS,1)} × `;
+ const st=[
+ ['Split the dam into simple shapes',`<p>Look at the dam per 1 m of length. Cut it with a vertical line at the crest edge: a <b>rectangle</b> b × H = ${f1(p.b,1)} × ${f1(p.H,0)} m and a <b>right triangle</b> (B − ${f1(p.b,1)}) × ${f1(p.H,0)} m. The soil test says the dam fails by rotating about the toe <b>N</b>, so every lever arm is measured from N.</p>`],
+ ['Water pressure on the upstream face',`<p>Pressure grows linearly with depth, p = ρ<sub>w</sub>g·h, so the diagram is a triangle (blue) with ${f1(rw*g*p.H/1000,0)} kPa at the base.</p><div class="eq">F<sub>H</sub> = ½ ρ<sub>w</sub> g H² = ½ × 1000 × 9.81 × ${f1(p.H,0)}² = <b>${f1(L.FH)} MN/m</b></div><p>It acts at the centroid of the triangle, H/3 = ${f1(p.H/3)} m above the base.</p><div class="eq">M<sub>H</sub> = ${f1(L.FH)} × ${f1(p.H/3)} = <b>${f1(L.MH,1)} MN·m</b> (overturning)</div><p class="note">Over the full 1 km length: F<sub>H</sub> = ${(L.FH*1e9).toExponential(3)} N.</p>`],
+ ['Ship impact force',`<div class="eq">M<sub>ship</sub> = F × H = ${f1(p.Fs/1000,3)} MN × ${f1(p.H,0)} m = <b>${f1(L.Ms)} MN·m</b> (overturning)</div><p>Small next to the water, but included because the exercise gives it.</p>`],
+ ['Uplift under the base',p.up?`<p>Water seeps under the dam. Pressure is full ρ<sub>w</sub>gH = ${f1(rw*g*p.H/1000,0)} kPa at the heel M and zero at the toe N (red triangle).</p><div class="eq">U = ½ ρ<sub>w</sub> g H × B = ${f1(L.u,4)} B MN</div><p>Its centroid is B/3 from M, so its arm about N is 2B/3.</p><div class="eq">M<sub>U</sub> = ${f1(L.u,4)} B × 2B/3 = <b>${f1(L.u*2/3,4)} B²</b> MN·m (overturning)</div>`:`<p>Uplift switched off: the foundation is treated as watertight, U = 0.</p>`],
+ ['Self-weight of the concrete',`<div class="eq">W₁ = ρ<sub>c</sub> g b H = 2400 × 9.81 × ${f1(p.b,1)} × ${f1(p.H,0)} = <b>${f1(L.W1,3)} MN</b>, arm = B − b/2 = B − ${f1(p.b/2,2)}</div><div class="eq">W₂ = ρ<sub>c</sub> g × ½(B − b)H = <b>${f1(L.k2,4)} (B − ${f1(p.b,1)}) MN</b>, arm = ⅔(B − ${f1(p.b,1)})</div><p>The triangle's centroid is one third of its width from the vertical side, so two thirds from N. Both weights turn the dam back, so they are resisting moments.</p>`],
+ ['Write the moment equation about N',`<p>${p.FS===1?'At the limit of overturning':'With the chosen factor of safety'}, resisting moments = ${p.FS===1?'':'factor × '}overturning moments:</p><div class="eq">${f1(L.W1,3)}(B − ${f1(p.b/2,2)}) + ${f1(L.k2*2/3,4)}(B − ${f1(p.b,1)})² = ${FSt}[${f1(L.MH+L.Ms,1)}${p.up?` + ${f1(L.u*2/3,4)} B²`:''}]</div><p>Expand and collect terms:</p><div class="eq key">${f1(S.a,4)} B² + ${f1(S.c,4)} B − ${f1(-S.d,2)} = 0</div>`],
+ ['Solve the quadratic',isFinite(B)?`<div class="eq">B = [−${f1(S.c,4)} + √(${f1(S.c,4)}² + 4 × ${f1(S.a,4)} × ${f1(-S.d,2)})] / (2 × ${f1(S.a,4)})</div><div class="eq key">B = ${f1(B,2)} m ≈ ${Math.ceil(B)} m</div><p>Take the positive root; the negative one has no physical meaning.</p>`:`<p>With this much uplift and this factor of safety, uplift grows as fast as the weight and no width works. Lower the factor or remove uplift (drainage).</p>`]];
+ $('steps').innerHTML=st.map(([h,b])=>`<li><div><h3>${h}</h3>${b}</div></li>`).join('');
+ if(r){const rows=[['W₁ rectangle',r.W1,B-p.b/2,r.W1*(B-p.b/2),'R'],['W₂ triangle',r.W2,2*(B-p.b)/3,r.W2*2*(B-p.b)/3,'R'],['Water F<sub>H</sub>',r.FH,p.H/3,r.MH,'O'],['Ship F',p.Fs/1000,p.H,r.Ms,'O']];if(p.up)rows.push(['Uplift U',r.U,2*B/3,r.MU,'O']);
+  $('chk').innerHTML=`<thead><tr><th>Force</th><th class="n">Force (MN)</th><th class="n">Arm to N (m)</th><th class="n">Moment (MN·m)</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td class="n">${f1(x[1],3)}</td><td class="n">${f1(x[2],2)}</td><td class="n">${x[4]==='R'?'+':'−'} ${f1(x[3],1)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Resisting ÷ overturning</td><td></td><td></td><td class="n">${f1(r.MR,1)} ÷ ${f1(r.MO,1)} = ${f1(r.MR/r.MO,2)}</td></tr></tfoot>`}
+ else $('chk').innerHTML='';
+ const q={...p},crit=[['Just stable (FS = 1.0), as asked',u=>solveOT({...q,up:u},1).B],['Design, overturning FS = 1.5',u=>solveOT({...q,up:u},1.5).B],['No tension at the heel (resultant in middle third)',u=>solveMid({...q,up:u})]];
+ $('des').innerHTML=`<thead><tr><th>Criterion</th><th class="n">With uplift</th><th class="n">No uplift</th></tr></thead><tbody>${crit.map(([n,fn])=>`<tr><td>${n}</td><td class="n">${isFinite(fn(true))?f1(fn(true),1)+' m':'—'}</td><td class="n">${isFinite(fn(false))?f1(fn(false),1)+' m':'—'}</td></tr>`).join('')}</tbody>`;
+ try{localStorage.setItem('damB',JSON.stringify(Object.fromEntries([...ids.map(k=>[k,$(k).value]),['up',p.up]])))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem('damB')||'null');if(s){for(const k of ids)if(s[k]!=null)$(k).value=s[k];$('up').checked=!!s.up}}catch(e){}
+$('f').addEventListener('input',render);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('reset').addEventListener('click',()=>{const d={H:100,b:5,rc:2.4,Fs:50,FS:1};for(const k of ids)$(k).value=d[k];$('up').checked=true;render()});
+$('fs15').addEventListener('click',()=>{$('FS').value=1.5;render()});
+render();
+}
+</script>
+</body>
+</html>
